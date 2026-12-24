@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026.12.25.1",
+  "contentVersion": "2026.12.25.2",
   "publishedAt": "2026-12-25",
   "daily": [
     {
@@ -966,6 +966,1110 @@
           "word": "Remuneration",
           "meaning": "Payment for work",
           "example": "Salary is a form of remuneration."
+        }
+      ]
+    },
+    {
+      "id": "day-015",
+      "day": 15,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Percentage basics",
+      "lesson": "Percentage means per hundred. 25% = 25/100. To find 10% of 250, calculate 250×10/100.",
+      "question": "Find 20% of 150.",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "answer": 2,
+      "explanation": "150×20/100 = 30.",
+      "vocabulary": [
+        {
+          "word": "Accurate",
+          "meaning": "Correct and free from errors",
+          "example": "Learn to use accurate correctly in context."
+        },
+        {
+          "word": "Accountability",
+          "meaning": "Responsibility for actions",
+          "example": "Learn to use accountability correctly in context."
+        },
+        {
+          "word": "Adequate",
+          "meaning": "Enough for a purpose",
+          "example": "Learn to use adequate correctly in context."
+        },
+        {
+          "word": "Annual",
+          "meaning": "Happening once a year",
+          "example": "Learn to use annual correctly in context."
+        },
+        {
+          "word": "Assess",
+          "meaning": "Evaluate",
+          "example": "Learn to use assess correctly in context."
+        },
+        {
+          "word": "Asset",
+          "meaning": "Something valuable owned",
+          "example": "Learn to use asset correctly in context."
+        },
+        {
+          "word": "Audit",
+          "meaning": "Official examination of records",
+          "example": "Learn to use audit correctly in context."
+        },
+        {
+          "word": "Balance",
+          "meaning": "Amount remaining",
+          "example": "Learn to use balance correctly in context."
+        },
+        {
+          "word": "Capital",
+          "meaning": "Money used for business",
+          "example": "Learn to use capital correctly in context."
+        },
+        {
+          "word": "Cash",
+          "meaning": "Money in notes or coins",
+          "example": "Learn to use cash correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-016",
+      "day": 16,
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "title": "Coding-decoding",
+      "lesson": "In letter coding, each letter may move forward. CAT becomes DBU when every letter moves one step forward.",
+      "question": "If CAT becomes DBU, DOG becomes?",
+      "options": [
+        "EPH",
+        "EOG",
+        "DPH",
+        "FPH"
+      ],
+      "answer": 0,
+      "explanation": "D→E, O→P, G→H. Answer EPH.",
+      "vocabulary": [
+        {
+          "word": "Category",
+          "meaning": "A group of similar things",
+          "example": "Learn to use category correctly in context."
+        },
+        {
+          "word": "Clarify",
+          "meaning": "Make something clear",
+          "example": "Learn to use clarify correctly in context."
+        },
+        {
+          "word": "Code",
+          "meaning": "A system of symbols",
+          "example": "Learn to use code correctly in context."
+        },
+        {
+          "word": "Conclude",
+          "meaning": "Reach a decision",
+          "example": "Learn to use conclude correctly in context."
+        },
+        {
+          "word": "Consistent",
+          "meaning": "Staying the same",
+          "example": "Learn to use consistent correctly in context."
+        },
+        {
+          "word": "Criteria",
+          "meaning": "Standards for judging",
+          "example": "Learn to use criteria correctly in context."
+        },
+        {
+          "word": "Deduce",
+          "meaning": "Reach a conclusion from facts",
+          "example": "Learn to use deduce correctly in context."
+        },
+        {
+          "word": "Determine",
+          "meaning": "Find out exactly",
+          "example": "Learn to use determine correctly in context."
+        },
+        {
+          "word": "Distinct",
+          "meaning": "Clearly different",
+          "example": "Learn to use distinct correctly in context."
+        },
+        {
+          "word": "Sequence",
+          "meaning": "An ordered series",
+          "example": "Learn to use sequence correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-017",
+      "day": 17,
+      "subject": "English",
+      "level": "Beginner",
+      "title": "Articles",
+      "lesson": "Use 'a' before consonant sounds, 'an' before vowel sounds and 'the' for specific nouns.",
+      "question": "Choose the correct phrase.",
+      "options": [
+        "a honest man",
+        "an honest man",
+        "a hour",
+        "an bank"
+      ],
+      "answer": 1,
+      "explanation": "Honest begins with a vowel sound, so use 'an'.",
+      "vocabulary": [
+        {
+          "word": "Article",
+          "meaning": "A word used before a noun",
+          "example": "Learn to use article correctly in context."
+        },
+        {
+          "word": "Context",
+          "meaning": "Surrounding information",
+          "example": "Learn to use context correctly in context."
+        },
+        {
+          "word": "Describe",
+          "meaning": "Explain in words",
+          "example": "Learn to use describe correctly in context."
+        },
+        {
+          "word": "Expression",
+          "meaning": "A word or phrase",
+          "example": "Learn to use expression correctly in context."
+        },
+        {
+          "word": "Fluent",
+          "meaning": "Able to speak smoothly",
+          "example": "Learn to use fluent correctly in context."
+        },
+        {
+          "word": "Grammar",
+          "meaning": "Rules of a language",
+          "example": "Learn to use grammar correctly in context."
+        },
+        {
+          "word": "Identify",
+          "meaning": "Recognise something",
+          "example": "Learn to use identify correctly in context."
+        },
+        {
+          "word": "Indefinite",
+          "meaning": "Not specific",
+          "example": "Learn to use indefinite correctly in context."
+        },
+        {
+          "word": "Specific",
+          "meaning": "Clearly identified",
+          "example": "Learn to use specific correctly in context."
+        },
+        {
+          "word": "Sentence",
+          "meaning": "A group of words expressing a thought",
+          "example": "Learn to use sentence correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-018",
+      "day": 18,
+      "subject": "Fractions",
+      "level": "Beginner",
+      "title": "Adding fractions",
+      "lesson": "For like fractions, add numerators and keep the denominator. Example: 2/7 + 3/7 = 5/7.",
+      "question": "2/9 + 4/9 = ?",
+      "options": [
+        "2/9",
+        "4/9",
+        "6/9",
+        "6/18"
+      ],
+      "answer": 2,
+      "explanation": "Add 2+4 and keep denominator 9.",
+      "vocabulary": [
+        {
+          "word": "Common",
+          "meaning": "Shared by many",
+          "example": "Learn to use common correctly in context."
+        },
+        {
+          "word": "Compare",
+          "meaning": "Examine similarities",
+          "example": "Learn to use compare correctly in context."
+        },
+        {
+          "word": "Denominator",
+          "meaning": "Bottom number of a fraction",
+          "example": "Learn to use denominator correctly in context."
+        },
+        {
+          "word": "Equal",
+          "meaning": "Having the same value",
+          "example": "Learn to use equal correctly in context."
+        },
+        {
+          "word": "Equivalent",
+          "meaning": "Equal in value",
+          "example": "Learn to use equivalent correctly in context."
+        },
+        {
+          "word": "Fraction",
+          "meaning": "Part of a whole",
+          "example": "Learn to use fraction correctly in context."
+        },
+        {
+          "word": "Numerator",
+          "meaning": "Top number of a fraction",
+          "example": "Learn to use numerator correctly in context."
+        },
+        {
+          "word": "Proper",
+          "meaning": "Of the correct type",
+          "example": "Learn to use proper correctly in context."
+        },
+        {
+          "word": "Reduce",
+          "meaning": "Make simpler",
+          "example": "Learn to use reduce correctly in context."
+        },
+        {
+          "word": "Simplify",
+          "meaning": "Write in simpler form",
+          "example": "Learn to use simplify correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-019",
+      "day": 19,
+      "subject": "Mental Maths",
+      "level": "Beginner",
+      "title": "Multiplication by 11",
+      "lesson": "For two-digit numbers whose digits sum below 10, place their sum between the digits. 23×11=253.",
+      "question": "34×11 = ?",
+      "options": [
+        "364",
+        "374",
+        "384",
+        "344"
+      ],
+      "answer": 1,
+      "explanation": "3+4=7, so the answer is 374.",
+      "vocabulary": [
+        {
+          "word": "Calculate",
+          "meaning": "Work out an answer",
+          "example": "Learn to use calculate correctly in context."
+        },
+        {
+          "word": "Digit",
+          "meaning": "A number symbol",
+          "example": "Learn to use digit correctly in context."
+        },
+        {
+          "word": "Double",
+          "meaning": "Multiply by two",
+          "example": "Learn to use double correctly in context."
+        },
+        {
+          "word": "Estimate",
+          "meaning": "Find an approximate value",
+          "example": "Learn to use estimate correctly in context."
+        },
+        {
+          "word": "Mental",
+          "meaning": "Done in the mind",
+          "example": "Learn to use mental correctly in context."
+        },
+        {
+          "word": "Multiply",
+          "meaning": "Add equal groups",
+          "example": "Learn to use multiply correctly in context."
+        },
+        {
+          "word": "Product",
+          "meaning": "Answer of multiplication",
+          "example": "Learn to use product correctly in context."
+        },
+        {
+          "word": "Rapid",
+          "meaning": "Very quick",
+          "example": "Learn to use rapid correctly in context."
+        },
+        {
+          "word": "Shortcut",
+          "meaning": "A quicker method",
+          "example": "Learn to use shortcut correctly in context."
+        },
+        {
+          "word": "Verify",
+          "meaning": "Check correctness",
+          "example": "Learn to use verify correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-020",
+      "day": 20,
+      "subject": "Banking Awareness & GA",
+      "level": "Beginner",
+      "title": "Bank account types",
+      "lesson": "Savings accounts are commonly used for personal savings. Current accounts are commonly used by businesses for frequent transactions.",
+      "question": "Which account is commonly used by businesses?",
+      "options": [
+        "Savings",
+        "Current",
+        "Fixed deposit",
+        "Recurring deposit"
+      ],
+      "answer": 1,
+      "explanation": "Current accounts support frequent transactions.",
+      "vocabulary": [
+        {
+          "word": "Access",
+          "meaning": "Ability to enter or use",
+          "example": "Learn to use access correctly in context."
+        },
+        {
+          "word": "Deposit",
+          "meaning": "Money placed in an account",
+          "example": "Learn to use deposit correctly in context."
+        },
+        {
+          "word": "Facility",
+          "meaning": "A service provided",
+          "example": "Learn to use facility correctly in context."
+        },
+        {
+          "word": "Frequency",
+          "meaning": "How often something occurs",
+          "example": "Learn to use frequency correctly in context."
+        },
+        {
+          "word": "Interest",
+          "meaning": "Money paid or earned on funds",
+          "example": "Learn to use interest correctly in context."
+        },
+        {
+          "word": "Liquidity",
+          "meaning": "Ease of converting to cash",
+          "example": "Learn to use liquidity correctly in context."
+        },
+        {
+          "word": "Maintain",
+          "meaning": "Keep in good condition",
+          "example": "Learn to use maintain correctly in context."
+        },
+        {
+          "word": "Overdraft",
+          "meaning": "A facility to withdraw beyond balance",
+          "example": "Learn to use overdraft correctly in context."
+        },
+        {
+          "word": "Transaction",
+          "meaning": "An exchange or transfer",
+          "example": "Learn to use transaction correctly in context."
+        },
+        {
+          "word": "Withdraw",
+          "meaning": "Take money out",
+          "example": "Learn to use withdraw correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-021",
+      "day": 21,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Profit and loss",
+      "lesson": "Profit = Selling Price − Cost Price when SP is higher. Loss = CP − SP when CP is higher.",
+      "question": "CP ₹400, SP ₹460. Profit?",
+      "options": [
+        "₹40",
+        "₹50",
+        "₹60",
+        "₹80"
+      ],
+      "answer": 2,
+      "explanation": "460−400 = ₹60.",
+      "vocabulary": [
+        {
+          "word": "Borrower",
+          "meaning": "Person who takes a loan",
+          "example": "Learn to use borrower correctly in context."
+        },
+        {
+          "word": "Cost",
+          "meaning": "Amount spent",
+          "example": "Learn to use cost correctly in context."
+        },
+        {
+          "word": "Gain",
+          "meaning": "An increase or benefit",
+          "example": "Learn to use gain correctly in context."
+        },
+        {
+          "word": "Loss",
+          "meaning": "A financial decrease",
+          "example": "Learn to use loss correctly in context."
+        },
+        {
+          "word": "Margin",
+          "meaning": "Difference between amounts",
+          "example": "Learn to use margin correctly in context."
+        },
+        {
+          "word": "Market",
+          "meaning": "Place or system of trade",
+          "example": "Learn to use market correctly in context."
+        },
+        {
+          "word": "Purchase",
+          "meaning": "Something bought",
+          "example": "Learn to use purchase correctly in context."
+        },
+        {
+          "word": "Revenue",
+          "meaning": "Income from business",
+          "example": "Learn to use revenue correctly in context."
+        },
+        {
+          "word": "Selling",
+          "meaning": "Offering goods for a price",
+          "example": "Learn to use selling correctly in context."
+        },
+        {
+          "word": "Trade",
+          "meaning": "Buying and selling",
+          "example": "Learn to use trade correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-022",
+      "day": 22,
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "title": "Direction sense",
+      "lesson": "If you face North, right is East and left is West. Opposite of North is South.",
+      "question": "Facing North, turn right. Which direction?",
+      "options": [
+        "West",
+        "South",
+        "East",
+        "North"
+      ],
+      "answer": 2,
+      "explanation": "A right turn from North points East.",
+      "vocabulary": [
+        {
+          "word": "Compass",
+          "meaning": "Tool showing directions",
+          "example": "Learn to use compass correctly in context."
+        },
+        {
+          "word": "Direction",
+          "meaning": "A path or orientation",
+          "example": "Learn to use direction correctly in context."
+        },
+        {
+          "word": "East",
+          "meaning": "Direction of sunrise",
+          "example": "Learn to use east correctly in context."
+        },
+        {
+          "word": "Face",
+          "meaning": "Look towards a direction",
+          "example": "Learn to use face correctly in context."
+        },
+        {
+          "word": "Left",
+          "meaning": "Side opposite right",
+          "example": "Learn to use left correctly in context."
+        },
+        {
+          "word": "Navigate",
+          "meaning": "Find a route",
+          "example": "Learn to use navigate correctly in context."
+        },
+        {
+          "word": "Opposite",
+          "meaning": "Facing the other way",
+          "example": "Learn to use opposite correctly in context."
+        },
+        {
+          "word": "Position",
+          "meaning": "Place or location",
+          "example": "Learn to use position correctly in context."
+        },
+        {
+          "word": "Right",
+          "meaning": "Side opposite left",
+          "example": "Learn to use right correctly in context."
+        },
+        {
+          "word": "West",
+          "meaning": "Direction opposite East",
+          "example": "Learn to use west correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-023",
+      "day": 23,
+      "subject": "English",
+      "level": "Beginner",
+      "title": "Simple present tense",
+      "lesson": "Use simple present for habits and facts. With he, she or it, the verb usually takes s/es.",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "He work daily.",
+        "He works daily.",
+        "He working daily.",
+        "He are work daily."
+      ],
+      "answer": 1,
+      "explanation": "With 'he', use 'works'.",
+      "vocabulary": [
+        {
+          "word": "Action",
+          "meaning": "Something done",
+          "example": "Learn to use action correctly in context."
+        },
+        {
+          "word": "Habit",
+          "meaning": "Regular behaviour",
+          "example": "Learn to use habit correctly in context."
+        },
+        {
+          "word": "Present",
+          "meaning": "Current time or tense",
+          "example": "Learn to use present correctly in context."
+        },
+        {
+          "word": "Regular",
+          "meaning": "Following a pattern",
+          "example": "Learn to use regular correctly in context."
+        },
+        {
+          "word": "Routine",
+          "meaning": "Usual sequence of activities",
+          "example": "Learn to use routine correctly in context."
+        },
+        {
+          "word": "Singular",
+          "meaning": "One person or thing",
+          "example": "Learn to use singular correctly in context."
+        },
+        {
+          "word": "Subject",
+          "meaning": "Person or thing spoken about",
+          "example": "Learn to use subject correctly in context."
+        },
+        {
+          "word": "Verb",
+          "meaning": "Action or state word",
+          "example": "Learn to use verb correctly in context."
+        },
+        {
+          "word": "Habitual",
+          "meaning": "Done regularly",
+          "example": "Learn to use habitual correctly in context."
+        },
+        {
+          "word": "Agreement",
+          "meaning": "Matching grammatical forms",
+          "example": "Learn to use agreement correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-024",
+      "day": 24,
+      "subject": "Fractions",
+      "level": "Beginner",
+      "title": "Equivalent fractions",
+      "lesson": "Equivalent fractions have the same value. Multiply numerator and denominator by the same non-zero number.",
+      "question": "Which is equivalent to 3/5?",
+      "options": [
+        "4/10",
+        "6/10",
+        "3/10",
+        "5/6"
+      ],
+      "answer": 1,
+      "explanation": "3/5 × 2/2 = 6/10.",
+      "vocabulary": [
+        {
+          "word": "Convert",
+          "meaning": "Change into another form",
+          "example": "Learn to use convert correctly in context."
+        },
+        {
+          "word": "Denominator",
+          "meaning": "Bottom number of a fraction",
+          "example": "Learn to use denominator correctly in context."
+        },
+        {
+          "word": "Divide",
+          "meaning": "Split into equal parts",
+          "example": "Learn to use divide correctly in context."
+        },
+        {
+          "word": "Equal",
+          "meaning": "Having the same value",
+          "example": "Learn to use equal correctly in context."
+        },
+        {
+          "word": "Equivalent",
+          "meaning": "Equal in value",
+          "example": "Learn to use equivalent correctly in context."
+        },
+        {
+          "word": "Factor",
+          "meaning": "Number that divides another",
+          "example": "Learn to use factor correctly in context."
+        },
+        {
+          "word": "Multiple",
+          "meaning": "Result of multiplication",
+          "example": "Learn to use multiple correctly in context."
+        },
+        {
+          "word": "Numerator",
+          "meaning": "Top number of a fraction",
+          "example": "Learn to use numerator correctly in context."
+        },
+        {
+          "word": "Ratio",
+          "meaning": "Comparison of quantities",
+          "example": "Learn to use ratio correctly in context."
+        },
+        {
+          "word": "Reduce",
+          "meaning": "Make simpler",
+          "example": "Learn to use reduce correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-025",
+      "day": 25,
+      "subject": "Mental Maths",
+      "level": "Beginner",
+      "title": "Multiplication by 25",
+      "lesson": "Multiply by 25 by multiplying by 100 and dividing by 4.",
+      "question": "24×25 = ?",
+      "options": [
+        "500",
+        "550",
+        "600",
+        "650"
+      ],
+      "answer": 2,
+      "explanation": "24×100÷4 = 600.",
+      "vocabulary": [
+        {
+          "word": "Efficient",
+          "meaning": "Working without waste",
+          "example": "Learn to use efficient correctly in context."
+        },
+        {
+          "word": "Formula",
+          "meaning": "Rule written using symbols",
+          "example": "Learn to use formula correctly in context."
+        },
+        {
+          "word": "Method",
+          "meaning": "Way of doing something",
+          "example": "Learn to use method correctly in context."
+        },
+        {
+          "word": "Numerical",
+          "meaning": "Related to numbers",
+          "example": "Learn to use numerical correctly in context."
+        },
+        {
+          "word": "Operation",
+          "meaning": "Mathematical process",
+          "example": "Learn to use operation correctly in context."
+        },
+        {
+          "word": "Pattern",
+          "meaning": "Repeated arrangement",
+          "example": "Learn to use pattern correctly in context."
+        },
+        {
+          "word": "Precision",
+          "meaning": "Exactness",
+          "example": "Learn to use precision correctly in context."
+        },
+        {
+          "word": "Quantity",
+          "meaning": "Amount of something",
+          "example": "Learn to use quantity correctly in context."
+        },
+        {
+          "word": "Remainder",
+          "meaning": "Amount left after division",
+          "example": "Learn to use remainder correctly in context."
+        },
+        {
+          "word": "Strategy",
+          "meaning": "Plan of action",
+          "example": "Learn to use strategy correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-026",
+      "day": 26,
+      "subject": "Banking Awareness & GA",
+      "level": "Beginner",
+      "title": "Role of RBI",
+      "lesson": "RBI is India's central bank. It regulates monetary policy and supervises the banking system.",
+      "question": "Which is India's central bank?",
+      "options": [
+        "SBI",
+        "RBI",
+        "SEBI",
+        "NABARD"
+      ],
+      "answer": 1,
+      "explanation": "RBI stands for Reserve Bank of India.",
+      "vocabulary": [
+        {
+          "word": "Central",
+          "meaning": "At the middle or main position",
+          "example": "Learn to use central correctly in context."
+        },
+        {
+          "word": "Currency",
+          "meaning": "Money used in a country",
+          "example": "Learn to use currency correctly in context."
+        },
+        {
+          "word": "Issue",
+          "meaning": "To officially provide",
+          "example": "Learn to use issue correctly in context."
+        },
+        {
+          "word": "Monetary",
+          "meaning": "Related to money",
+          "example": "Learn to use monetary correctly in context."
+        },
+        {
+          "word": "Policy",
+          "meaning": "A planned course of action",
+          "example": "Learn to use policy correctly in context."
+        },
+        {
+          "word": "Regulate",
+          "meaning": "Control through rules",
+          "example": "Learn to use regulate correctly in context."
+        },
+        {
+          "word": "Reserve",
+          "meaning": "Something kept for future use",
+          "example": "Learn to use reserve correctly in context."
+        },
+        {
+          "word": "Stability",
+          "meaning": "Steady condition",
+          "example": "Learn to use stability correctly in context."
+        },
+        {
+          "word": "Supervise",
+          "meaning": "Oversee activities",
+          "example": "Learn to use supervise correctly in context."
+        },
+        {
+          "word": "System",
+          "meaning": "Connected set of parts",
+          "example": "Learn to use system correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-027",
+      "day": 27,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Simple interest",
+      "lesson": "SI = Principal × Rate × Time ÷ 100. Time is measured in years when the rate is annual.",
+      "question": "SI on ₹1,000 at 5% for 2 years?",
+      "options": [
+        "₹50",
+        "₹100",
+        "₹150",
+        "₹200"
+      ],
+      "answer": 1,
+      "explanation": "1000×5×2÷100 = ₹100.",
+      "vocabulary": [
+        {
+          "word": "Borrow",
+          "meaning": "Receive money to repay later",
+          "example": "Learn to use borrow correctly in context."
+        },
+        {
+          "word": "Duration",
+          "meaning": "Length of time",
+          "example": "Learn to use duration correctly in context."
+        },
+        {
+          "word": "Lend",
+          "meaning": "Give money temporarily",
+          "example": "Learn to use lend correctly in context."
+        },
+        {
+          "word": "Maturity",
+          "meaning": "Date payment becomes due",
+          "example": "Learn to use maturity correctly in context."
+        },
+        {
+          "word": "Principal",
+          "meaning": "Original amount of money",
+          "example": "Learn to use principal correctly in context."
+        },
+        {
+          "word": "Rate",
+          "meaning": "Amount per hundred",
+          "example": "Learn to use rate correctly in context."
+        },
+        {
+          "word": "Repayment",
+          "meaning": "Paying back money",
+          "example": "Learn to use repayment correctly in context."
+        },
+        {
+          "word": "Simple",
+          "meaning": "Easy or not compounded",
+          "example": "Learn to use simple correctly in context."
+        },
+        {
+          "word": "Tenure",
+          "meaning": "Period of a loan or deposit",
+          "example": "Learn to use tenure correctly in context."
+        },
+        {
+          "word": "Time",
+          "meaning": "Period measured",
+          "example": "Learn to use time correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-028",
+      "day": 28,
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "title": "Syllogism",
+      "lesson": "Syllogism tests whether a conclusion logically follows from given statements. Do not assume extra information.",
+      "question": "All roses are flowers. All flowers are plants. Which follows?",
+      "options": [
+        "All plants are roses",
+        "All roses are plants",
+        "No rose is a plant",
+        "All plants are flowers"
+      ],
+      "answer": 1,
+      "explanation": "Roses are flowers and flowers are plants; therefore roses are plants.",
+      "vocabulary": [
+        {
+          "word": "Assumption",
+          "meaning": "Something accepted as true",
+          "example": "Learn to use assumption correctly in context."
+        },
+        {
+          "word": "Conclusion",
+          "meaning": "Decision based on facts",
+          "example": "Learn to use conclusion correctly in context."
+        },
+        {
+          "word": "Contradiction",
+          "meaning": "Opposite or conflicting statement",
+          "example": "Learn to use contradiction correctly in context."
+        },
+        {
+          "word": "Evidence",
+          "meaning": "Information supporting a claim",
+          "example": "Learn to use evidence correctly in context."
+        },
+        {
+          "word": "Follow",
+          "meaning": "Be logically implied",
+          "example": "Learn to use follow correctly in context."
+        },
+        {
+          "word": "Inference",
+          "meaning": "Conclusion from information",
+          "example": "Learn to use inference correctly in context."
+        },
+        {
+          "word": "Logical",
+          "meaning": "Based on sound reasoning",
+          "example": "Learn to use logical correctly in context."
+        },
+        {
+          "word": "Premise",
+          "meaning": "Starting statement in logic",
+          "example": "Learn to use premise correctly in context."
+        },
+        {
+          "word": "Statement",
+          "meaning": "A sentence giving information",
+          "example": "Learn to use statement correctly in context."
+        },
+        {
+          "word": "Valid",
+          "meaning": "Reasonable and supported",
+          "example": "Learn to use valid correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-029",
+      "day": 29,
+      "subject": "English",
+      "level": "Beginner",
+      "title": "Prepositions",
+      "lesson": "Use 'in' for months and years, 'on' for days and surfaces, and 'at' for exact times.",
+      "question": "Choose the correct phrase.",
+      "options": [
+        "at Monday",
+        "in Monday",
+        "on Monday",
+        "by Monday only"
+      ],
+      "answer": 2,
+      "explanation": "Use 'on' with days.",
+      "vocabulary": [
+        {
+          "word": "Appropriate",
+          "meaning": "Suitable for a situation",
+          "example": "Learn to use appropriate correctly in context."
+        },
+        {
+          "word": "At",
+          "meaning": "Preposition for exact time or point",
+          "example": "Learn to use at correctly in context."
+        },
+        {
+          "word": "Between",
+          "meaning": "In the space separating two",
+          "example": "Learn to use between correctly in context."
+        },
+        {
+          "word": "During",
+          "meaning": "Throughout a period",
+          "example": "Learn to use during correctly in context."
+        },
+        {
+          "word": "Into",
+          "meaning": "Movement to the inside",
+          "example": "Learn to use into correctly in context."
+        },
+        {
+          "word": "Location",
+          "meaning": "A particular place",
+          "example": "Learn to use location correctly in context."
+        },
+        {
+          "word": "On",
+          "meaning": "Preposition for days or surfaces",
+          "example": "Learn to use on correctly in context."
+        },
+        {
+          "word": "Preposition",
+          "meaning": "Word showing relationship",
+          "example": "Learn to use preposition correctly in context."
+        },
+        {
+          "word": "Since",
+          "meaning": "From a point in time",
+          "example": "Learn to use since correctly in context."
+        },
+        {
+          "word": "Within",
+          "meaning": "Inside a limit or period",
+          "example": "Learn to use within correctly in context."
+        }
+      ]
+    },
+    {
+      "id": "day-030",
+      "day": 30,
+      "subject": "Mixed Revision",
+      "level": "Revision",
+      "title": "Day 30 assessment",
+      "lesson": "Revise percentage, profit and loss, simple interest, fractions, coding, directions, syllogism, articles, tenses and banking. Review every mistake.",
+      "question": "₹500 earns simple interest at 10% for 2 years. Find interest.",
+      "options": [
+        "₹50",
+        "₹75",
+        "₹100",
+        "₹150"
+      ],
+      "answer": 2,
+      "explanation": "500×10×2÷100 = ₹100. This is one sample revision question; revise all earlier topics too.",
+      "vocabulary": [
+        {
+          "word": "Analyse",
+          "meaning": "Examine carefully",
+          "example": "Learn to use analyse correctly in context."
+        },
+        {
+          "word": "Attempt",
+          "meaning": "Try to do something",
+          "example": "Learn to use attempt correctly in context."
+        },
+        {
+          "word": "Evaluate",
+          "meaning": "Judge quality or value",
+          "example": "Learn to use evaluate correctly in context."
+        },
+        {
+          "word": "Improve",
+          "meaning": "Make better",
+          "example": "Learn to use improve correctly in context."
+        },
+        {
+          "word": "Knowledge",
+          "meaning": "Information and understanding",
+          "example": "Learn to use knowledge correctly in context."
+        },
+        {
+          "word": "Performance",
+          "meaning": "How well a task is done",
+          "example": "Learn to use performance correctly in context."
+        },
+        {
+          "word": "Progress",
+          "meaning": "Forward movement",
+          "example": "Learn to use progress correctly in context."
+        },
+        {
+          "word": "Recall",
+          "meaning": "Remember information",
+          "example": "Learn to use recall correctly in context."
+        },
+        {
+          "word": "Revise",
+          "meaning": "Study again",
+          "example": "Learn to use revise correctly in context."
+        },
+        {
+          "word": "Score",
+          "meaning": "Marks obtained",
+          "example": "Learn to use score correctly in context."
         }
       ]
     }
