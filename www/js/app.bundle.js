@@ -1252,7 +1252,7 @@
       init_esm();
       init_esm2();
       var KEY = "bso_data_v2";
-      var FEED_URL = "";
+      var FEED_URL = "https://raw.githubusercontent.com/Doom6769/BANKING-STUDY-OS/main/content/daily.json";
       var LEVELS = ["Beginner", "Easy", "Moderate", "Exam", "Advanced"];
       var content = { daily: [], subjects: [], practice: [], pyq: [] };
       var state = loadState();

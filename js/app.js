@@ -2,7 +2,7 @@ import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 
 const KEY='bso_data_v2';
-const FEED_URL='';
+const FEED_URL='https://raw.githubusercontent.com/Doom6769/BANKING-STUDY-OS/main/content/daily.json';
 const LEVELS=['Beginner','Easy','Moderate','Exam','Advanced'];
 let content={daily:[],subjects:[],practice:[],pyq:[]};
 let state=loadState();
