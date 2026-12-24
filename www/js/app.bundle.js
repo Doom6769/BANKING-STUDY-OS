@@ -1384,8 +1384,19 @@
         });
         window.addEventListener("offline", checkNetwork);
       }
-      function checkNetwork() {
-        document.querySelector("#network").textContent = navigator.onLine ? "ONLINE" : "OFFLINE READY";
+      async function checkNetwork() {
+        const el = document.querySelector("#network");
+        el.textContent = "CHECKING";
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5e3);
+        try {
+          const r = await fetch(FEED_URL + "?status=" + Date.now(), { cache: "no-store", signal: controller.signal });
+          el.textContent = r.ok ? "ONLINE" : "OFFLINE READY";
+        } catch {
+          el.textContent = "OFFLINE READY";
+        } finally {
+          clearTimeout(timer);
+        }
       }
       function render() {
         renderSubjects();
