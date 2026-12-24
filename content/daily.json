@@ -1,28 +1,1507 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026.12.24.1",
+  "contentVersion": "2026.12.24.2",
   "publishedAt": "2026-12-24",
   "daily": [
-    {"id":"d1","subject":"Quantitative Aptitude","level":"Beginner","title":"Understanding percentages","lesson":"Percent means per hundred. 10% means 10 out of 100. To find 10% of a number, divide it by 10. Example: 10% of 250 = 25.","question":"What is 10% of 300?","options":["3","30","300","33"],"answer":1,"explanation":"10% means one-tenth. 300 ÷ 10 = 30."},
-    {"id":"d2","subject":"Reasoning","level":"Beginner","title":"Number series basics","lesson":"A number series follows a pattern. First compare the difference between consecutive numbers. Example: 2, 4, 6, 8 increases by 2 each time.","question":"Find the next number: 3, 6, 9, 12, ?","options":["13","14","15","18"],"answer":2,"explanation":"Each number increases by 3. 12 + 3 = 15."},
-    {"id":"d3","subject":"English","level":"Beginner","title":"Subject and verb agreement","lesson":"A singular subject generally takes a singular verb. Example: He works. A plural subject generally takes a plural verb. Example: They work.","question":"Choose the correct sentence.","options":["She go to college.","She goes to college.","She going to college.","She gone to college."],"answer":1,"explanation":"With the singular subject 'She', use 'goes' in the simple present tense."}
+    {
+      "id": "d1",
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Understanding percentages",
+      "lesson": "Percent means per hundred. 10% means 10 out of 100. To find 10% of a number, divide it by 10. Example: 10% of 250 = 25.",
+      "question": "What is 10% of 300?",
+      "options": [
+        "3",
+        "30",
+        "300",
+        "33"
+      ],
+      "answer": 1,
+      "explanation": "10% means one-tenth. 300 ÷ 10 = 30.",
+      "day": 1,
+      "vocabulary": [
+        {
+          "word": "Abundant",
+          "meaning": "Available in large quantity",
+          "example": "The bank has abundant funds."
+        },
+        {
+          "word": "Accurate",
+          "meaning": "Correct and exact",
+          "example": "Accurate records are important."
+        },
+        {
+          "word": "Acquire",
+          "meaning": "To obtain",
+          "example": "She wants to acquire new skills."
+        },
+        {
+          "word": "Adequate",
+          "meaning": "Enough for a purpose",
+          "example": "The account has adequate funds."
+        },
+        {
+          "word": "Annual",
+          "meaning": "Happening once every year",
+          "example": "The bank published its annual report."
+        },
+        {
+          "word": "Assist",
+          "meaning": "To help",
+          "example": "The officer will assist the customer."
+        },
+        {
+          "word": "Authority",
+          "meaning": "Power or right to decide",
+          "example": "The authority issued a notice."
+        },
+        {
+          "word": "Benefit",
+          "meaning": "An advantage",
+          "example": "The scheme provides a benefit."
+        },
+        {
+          "word": "Capacity",
+          "meaning": "Ability to do something",
+          "example": "The bank increased its lending capacity."
+        },
+        {
+          "word": "Cease",
+          "meaning": "To stop",
+          "example": "The service will cease tomorrow."
+        }
+      ]
+    },
+    {
+      "id": "d2",
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "title": "Number series basics",
+      "lesson": "A number series follows a pattern. First compare the difference between consecutive numbers. Example: 2, 4, 6, 8 increases by 2 each time.",
+      "question": "Find the next number: 3, 6, 9, 12, ?",
+      "options": [
+        "13",
+        "14",
+        "15",
+        "18"
+      ],
+      "answer": 2,
+      "explanation": "Each number increases by 3. 12 + 3 = 15.",
+      "day": 2,
+      "vocabulary": [
+        {
+          "word": "Commence",
+          "meaning": "To begin",
+          "example": "The examination will commence soon."
+        },
+        {
+          "word": "Compulsory",
+          "meaning": "Required by rules",
+          "example": "Identity proof is compulsory."
+        },
+        {
+          "word": "Conclude",
+          "meaning": "To finish or decide",
+          "example": "The meeting will conclude today."
+        },
+        {
+          "word": "Conduct",
+          "meaning": "To organise or carry out",
+          "example": "The bank will conduct an audit."
+        },
+        {
+          "word": "Confirm",
+          "meaning": "To establish as true",
+          "example": "Please confirm the transaction."
+        },
+        {
+          "word": "Consequent",
+          "meaning": "Happening as a result",
+          "example": "The delay had consequent effects."
+        },
+        {
+          "word": "Decline",
+          "meaning": "To decrease or refuse",
+          "example": "Prices may decline."
+        },
+        {
+          "word": "Deduct",
+          "meaning": "To subtract",
+          "example": "The bank may deduct a fee."
+        },
+        {
+          "word": "Deficit",
+          "meaning": "A shortage",
+          "example": "The budget shows a deficit."
+        },
+        {
+          "word": "Deposit",
+          "meaning": "Money placed in an account",
+          "example": "She made a cash deposit."
+        }
+      ]
+    },
+    {
+      "id": "d3",
+      "subject": "English",
+      "level": "Beginner",
+      "title": "Subject and verb agreement",
+      "lesson": "A singular subject generally takes a singular verb. Example: He works. A plural subject generally takes a plural verb. Example: They work.",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She go to college.",
+        "She goes to college.",
+        "She going to college.",
+        "She gone to college."
+      ],
+      "answer": 1,
+      "explanation": "With the singular subject 'She', use 'goes' in the simple present tense.",
+      "day": 3,
+      "vocabulary": [
+        {
+          "word": "Eligible",
+          "meaning": "Meeting required conditions",
+          "example": "Eligible applicants can apply."
+        },
+        {
+          "word": "Ensure",
+          "meaning": "To make certain",
+          "example": "Ensure that the form is complete."
+        },
+        {
+          "word": "Establish",
+          "meaning": "To set up",
+          "example": "The company will establish a branch."
+        },
+        {
+          "word": "Exceed",
+          "meaning": "To go beyond a limit",
+          "example": "Do not exceed the limit."
+        },
+        {
+          "word": "Expand",
+          "meaning": "To increase in size",
+          "example": "The bank plans to expand services."
+        },
+        {
+          "word": "Frequent",
+          "meaning": "Happening often",
+          "example": "Frequent practice improves accuracy."
+        },
+        {
+          "word": "Generate",
+          "meaning": "To produce",
+          "example": "The account can generate interest."
+        },
+        {
+          "word": "Implement",
+          "meaning": "To put a plan into action",
+          "example": "The bank will implement the policy."
+        },
+        {
+          "word": "Income",
+          "meaning": "Money received",
+          "example": "Salary is a common source of income."
+        },
+        {
+          "word": "Indicate",
+          "meaning": "To show or point out",
+          "example": "The statement indicates the balance."
+        }
+      ]
+    },
+    {
+      "id": "day-004",
+      "day": 4,
+      "subject": "Fractions",
+      "level": "Beginner",
+      "title": "Numerator and denominator",
+      "lesson": "The numerator counts selected parts. The denominator tells the total number of equal parts.",
+      "question": "Which part of a fraction shows the total equal parts?",
+      "vocabulary": [
+        {
+          "word": "Initial",
+          "meaning": "Happening at the beginning",
+          "example": "The initial payment is small."
+        },
+        {
+          "word": "Maintain",
+          "meaning": "To keep in good condition",
+          "example": "Maintain your account records."
+        },
+        {
+          "word": "Mandatory",
+          "meaning": "Required",
+          "example": "KYC is mandatory in applicable cases."
+        },
+        {
+          "word": "Mature",
+          "meaning": "To reach the due date",
+          "example": "The deposit will mature next year."
+        },
+        {
+          "word": "Obtain",
+          "meaning": "To get",
+          "example": "Obtain a receipt after payment."
+        },
+        {
+          "word": "Omit",
+          "meaning": "To leave out",
+          "example": "Do not omit required details."
+        },
+        {
+          "word": "Pending",
+          "meaning": "Not yet completed",
+          "example": "The application is pending."
+        },
+        {
+          "word": "Periodic",
+          "meaning": "Occurring at intervals",
+          "example": "The bank conducts periodic reviews."
+        },
+        {
+          "word": "Policy",
+          "meaning": "A plan or set of rules",
+          "example": "Read the bank's policy carefully."
+        },
+        {
+          "word": "Precise",
+          "meaning": "Exact and clear",
+          "example": "Give a precise answer."
+        }
+      ],
+      "options": [
+        "Numerator",
+        "Denominator",
+        "Remainder",
+        "Product"
+      ],
+      "answer": 1,
+      "explanation": "The denominator tells the total number of equal parts."
+    },
+    {
+      "id": "day-005",
+      "day": 5,
+      "subject": "Mental Maths",
+      "level": "Beginner",
+      "title": "Addition using place value",
+      "lesson": "Split numbers into tens and ones. Add tens first, then units, and check the total.",
+      "question": "Calculate 36 + 27.",
+      "vocabulary": [
+        {
+          "word": "Procedure",
+          "meaning": "An established way of doing something",
+          "example": "Follow the correct procedure."
+        },
+        {
+          "word": "Prohibit",
+          "meaning": "To officially forbid",
+          "example": "Rules prohibit certain transactions."
+        },
+        {
+          "word": "Require",
+          "meaning": "To need",
+          "example": "The form may require a signature."
+        },
+        {
+          "word": "Retain",
+          "meaning": "To keep",
+          "example": "Retain the payment receipt."
+        },
+        {
+          "word": "Revenue",
+          "meaning": "Income received by an organisation",
+          "example": "The company reported higher revenue."
+        },
+        {
+          "word": "Secure",
+          "meaning": "Safe or protected",
+          "example": "Use a secure password."
+        },
+        {
+          "word": "Significant",
+          "meaning": "Important or noticeable",
+          "example": "There was a significant change."
+        },
+        {
+          "word": "Sufficient",
+          "meaning": "As much as needed",
+          "example": "Keep sufficient balance."
+        },
+        {
+          "word": "Transfer",
+          "meaning": "To move from one place/account to another",
+          "example": "Transfer the amount carefully."
+        },
+        {
+          "word": "Verify",
+          "meaning": "To check correctness",
+          "example": "Verify the account details."
+        }
+      ],
+      "options": [
+        "53",
+        "63",
+        "73",
+        "62"
+      ],
+      "answer": 1,
+      "explanation": "36 + 20 = 56; 56 + 7 = 63."
+    },
+    {
+      "id": "day-006",
+      "day": 6,
+      "subject": "Banking Awareness & GA",
+      "level": "Beginner",
+      "title": "Basic banking services",
+      "lesson": "Banks accept deposits, provide credit and support payments. Learn each service and its purpose.",
+      "question": "Which is a common function of a commercial bank?",
+      "vocabulary": [
+        {
+          "word": "Withdraw",
+          "meaning": "To take money out",
+          "example": "He went to withdraw cash."
+        },
+        {
+          "word": "Accumulate",
+          "meaning": "To collect over time",
+          "example": "Savings accumulate gradually."
+        },
+        {
+          "word": "Amend",
+          "meaning": "To make a change",
+          "example": "The rules were amended."
+        },
+        {
+          "word": "Assess",
+          "meaning": "To evaluate",
+          "example": "The examiner will assess the answers."
+        },
+        {
+          "word": "Authorize",
+          "meaning": "To give official permission",
+          "example": "Only authorised staff can approve it."
+        },
+        {
+          "word": "Collateral",
+          "meaning": "Asset pledged for a loan",
+          "example": "The loan required collateral."
+        },
+        {
+          "word": "Comply",
+          "meaning": "To follow a rule",
+          "example": "Banks must comply with regulations."
+        },
+        {
+          "word": "Credible",
+          "meaning": "Trustworthy",
+          "example": "Use credible information sources."
+        },
+        {
+          "word": "Disburse",
+          "meaning": "To pay out money",
+          "example": "The bank will disburse the loan."
+        },
+        {
+          "word": "Expenditure",
+          "meaning": "Money spent",
+          "example": "Control unnecessary expenditure."
+        }
+      ],
+      "options": [
+        "Accepting deposits",
+        "Printing all currency",
+        "Making laws",
+        "Conducting elections"
+      ],
+      "answer": 0,
+      "explanation": "Commercial banks accept deposits and provide financial services."
+    },
+    {
+      "id": "day-007",
+      "day": 7,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Fractions and percentages",
+      "lesson": "A fraction can be converted to a percentage by multiplying it by 100.",
+      "question": "What percentage is equal to 1/4?",
+      "vocabulary": [
+        {
+          "word": "Incentive",
+          "meaning": "Something that encourages action",
+          "example": "The scheme offers an incentive."
+        },
+        {
+          "word": "Liability",
+          "meaning": "A financial obligation",
+          "example": "A loan is a liability."
+        },
+        {
+          "word": "Liquidity",
+          "meaning": "Availability of cash or easily usable funds",
+          "example": "Liquidity is important for banks."
+        },
+        {
+          "word": "Merger",
+          "meaning": "Combining two organisations",
+          "example": "The merger created a larger bank."
+        },
+        {
+          "word": "Nominal",
+          "meaning": "Very small or stated value",
+          "example": "A nominal fee may apply."
+        },
+        {
+          "word": "Prudent",
+          "meaning": "Careful and sensible",
+          "example": "Prudent saving is useful."
+        },
+        {
+          "word": "Remittance",
+          "meaning": "Money sent to someone",
+          "example": "The family received a remittance."
+        },
+        {
+          "word": "Solvent",
+          "meaning": "Able to meet financial obligations",
+          "example": "A solvent bank can meet its obligations."
+        },
+        {
+          "word": "Transaction",
+          "meaning": "An act of buying, selling or transferring",
+          "example": "The transaction was recorded."
+        },
+        {
+          "word": "Viable",
+          "meaning": "Capable of working successfully",
+          "example": "The proposal appears viable."
+        }
+      ],
+      "options": [
+        "10%",
+        "20%",
+        "25%",
+        "50%"
+      ],
+      "answer": 2,
+      "explanation": "1/4 × 100 = 25%."
+    }
   ],
   "subjects": [
-    {"id":"quant","name":"Quantitative Aptitude","icon":"∑","topics":["Number system","Basic calculations","Fractions","Percentages","Ratio and proportion","Average","Profit and loss","Simple and compound interest","Time and work","Speed, time and distance","Data interpretation"]},
-    {"id":"reason","name":"Reasoning","icon":"◇","topics":["Analogy","Classification","Number series","Alphabet series","Coding and decoding","Direction sense","Blood relations","Ranking","Syllogism","Inequality","Puzzles and seating arrangement"]},
-    {"id":"english","name":"English","icon":"A","topics":["Parts of speech","Articles","Tenses","Subject-verb agreement","Prepositions","Vocabulary","Error detection","Cloze test","Reading comprehension"]},
-    {"id":"banking","name":"Banking Awareness & GA","icon":"₹","topics":["Banking basics","RBI and its functions","Types of banks","Monetary policy","Financial awareness","Government schemes","Current affairs"]},
-    {"id":"mental","name":"Mental Maths","icon":"⚡","topics":["Addition and subtraction","Multiplication","Division","Squares","Quick calculations"]},
-    {"id":"fractions","name":"Fractions","icon":"½","topics":["Meaning of fractions","Numerator and denominator","Equivalent fractions","Comparing fractions","Addition and subtraction","Fractions to percentages"]}
+    {
+      "id": "quant",
+      "name": "Quantitative Aptitude",
+      "icon": "∑",
+      "topics": [
+        "Number system",
+        "Basic calculations",
+        "Fractions",
+        "Percentages",
+        "Ratio and proportion",
+        "Average",
+        "Profit and loss",
+        "Simple and compound interest",
+        "Time and work",
+        "Speed, time and distance",
+        "Data interpretation"
+      ]
+    },
+    {
+      "id": "reason",
+      "name": "Reasoning",
+      "icon": "◇",
+      "topics": [
+        "Analogy",
+        "Classification",
+        "Number series",
+        "Alphabet series",
+        "Coding and decoding",
+        "Direction sense",
+        "Blood relations",
+        "Ranking",
+        "Syllogism",
+        "Inequality",
+        "Puzzles and seating arrangement"
+      ]
+    },
+    {
+      "id": "english",
+      "name": "English",
+      "icon": "A",
+      "topics": [
+        "Parts of speech",
+        "Articles",
+        "Tenses",
+        "Subject-verb agreement",
+        "Prepositions",
+        "Vocabulary",
+        "Error detection",
+        "Cloze test",
+        "Reading comprehension"
+      ]
+    },
+    {
+      "id": "banking",
+      "name": "Banking Awareness & GA",
+      "icon": "₹",
+      "topics": [
+        "Banking basics",
+        "RBI and its functions",
+        "Types of banks",
+        "Monetary policy",
+        "Financial awareness",
+        "Government schemes",
+        "Current affairs"
+      ]
+    },
+    {
+      "id": "mental",
+      "name": "Mental Maths",
+      "icon": "⚡",
+      "topics": [
+        "Addition and subtraction",
+        "Multiplication",
+        "Division",
+        "Squares",
+        "Quick calculations"
+      ]
+    },
+    {
+      "id": "fractions",
+      "name": "Fractions",
+      "icon": "½",
+      "topics": [
+        "Meaning of fractions",
+        "Numerator and denominator",
+        "Equivalent fractions",
+        "Comparing fractions",
+        "Addition and subtraction",
+        "Fractions to percentages"
+      ]
+    }
   ],
   "practice": [
-    {"id":"q1","subject":"Quantitative Aptitude","level":"Beginner","question":"What is 50% of 80?","options":["20","30","40","50"],"answer":2,"explanation":"50% means half. Half of 80 is 40."},
-    {"id":"q2","subject":"Quantitative Aptitude","level":"Beginner","question":"What is 1/2 of 36?","options":["12","16","18","20"],"answer":2,"explanation":"36 ÷ 2 = 18."},
-    {"id":"q3","subject":"Fractions","level":"Beginner","question":"Which fraction is equal to 1/2?","options":["1/3","2/4","3/5","2/3"],"answer":1,"explanation":"Multiply numerator and denominator of 1/2 by 2: 2/4."},
-    {"id":"q4","subject":"Reasoning","level":"Beginner","question":"Find the next number: 5, 10, 15, 20, ?","options":["22","24","25","30"],"answer":2,"explanation":"The pattern adds 5 each time. 20 + 5 = 25."},
-    {"id":"q5","subject":"English","level":"Beginner","question":"Choose the correct word: They ___ playing.","options":["is","am","are","was"],"answer":2,"explanation":"'They' is plural, so use 'are'."},
-    {"id":"q6","subject":"Banking Awareness & GA","level":"Beginner","question":"What does ATM stand for?","options":["Automated Teller Machine","Automatic Transfer Method","Any Time Money","Account Transfer Machine"],"answer":0,"explanation":"ATM stands for Automated Teller Machine."},
-    {"id":"q7","subject":"Mental Maths","level":"Beginner","question":"Calculate 25 + 35.","options":["50","55","60","65"],"answer":2,"explanation":"25 + 35 = 60."}
+    {
+      "id": "q1",
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "question": "What is 50% of 80?",
+      "options": [
+        "20",
+        "30",
+        "40",
+        "50"
+      ],
+      "answer": 2,
+      "explanation": "50% means half. Half of 80 is 40.",
+      "topic": "Percentages"
+    },
+    {
+      "id": "q2",
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "question": "What is 1/2 of 36?",
+      "options": [
+        "12",
+        "16",
+        "18",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "36 ÷ 2 = 18.",
+      "topic": "Basic calculations"
+    },
+    {
+      "id": "q3",
+      "subject": "Fractions",
+      "level": "Beginner",
+      "question": "Which fraction is equal to 1/2?",
+      "options": [
+        "1/3",
+        "2/4",
+        "3/5",
+        "2/3"
+      ],
+      "answer": 1,
+      "explanation": "Multiply numerator and denominator of 1/2 by 2: 2/4.",
+      "topic": "Equivalent fractions"
+    },
+    {
+      "id": "q4",
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "question": "Find the next number: 5, 10, 15, 20, ?",
+      "options": [
+        "22",
+        "24",
+        "25",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "The pattern adds 5 each time. 20 + 5 = 25.",
+      "topic": "Number series"
+    },
+    {
+      "id": "q5",
+      "subject": "English",
+      "level": "Beginner",
+      "question": "Choose the correct word: They ___ playing.",
+      "options": [
+        "is",
+        "am",
+        "are",
+        "was"
+      ],
+      "answer": 2,
+      "explanation": "'They' is plural, so use 'are'.",
+      "topic": "Subject-verb agreement"
+    },
+    {
+      "id": "q6",
+      "subject": "Banking Awareness & GA",
+      "level": "Beginner",
+      "question": "What does ATM stand for?",
+      "options": [
+        "Automated Teller Machine",
+        "Automatic Transfer Method",
+        "Any Time Money",
+        "Account Transfer Machine"
+      ],
+      "answer": 0,
+      "explanation": "ATM stands for Automated Teller Machine.",
+      "topic": "Banking basics"
+    },
+    {
+      "id": "q7",
+      "subject": "Mental Maths",
+      "level": "Beginner",
+      "question": "Calculate 25 + 35.",
+      "options": [
+        "50",
+        "55",
+        "60",
+        "65"
+      ],
+      "answer": 2,
+      "explanation": "25 + 35 = 60.",
+      "topic": "Addition and subtraction"
+    },
+    {
+      "id": "pack-001",
+      "subject": "Quantitative Aptitude",
+      "topic": "Number system",
+      "level": "Beginner",
+      "question": "Which of these is an even number?",
+      "options": [
+        "17",
+        "21",
+        "28",
+        "35"
+      ],
+      "answer": 2,
+      "explanation": "28 is divisible by 2."
+    },
+    {
+      "id": "pack-002",
+      "subject": "Quantitative Aptitude",
+      "topic": "Basic calculations",
+      "level": "Beginner",
+      "question": "Calculate 125 + 75.",
+      "options": [
+        "180",
+        "190",
+        "200",
+        "210"
+      ],
+      "answer": 2,
+      "explanation": "125 + 75 = 200."
+    },
+    {
+      "id": "pack-003",
+      "subject": "Quantitative Aptitude",
+      "topic": "Basic calculations",
+      "level": "Beginner",
+      "question": "Calculate 90 − 37.",
+      "options": [
+        "43",
+        "53",
+        "57",
+        "63"
+      ],
+      "answer": 1,
+      "explanation": "90 − 30 = 60; 60 − 7 = 53."
+    },
+    {
+      "id": "pack-004",
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentages",
+      "level": "Beginner",
+      "question": "What is 25% of 200?",
+      "options": [
+        "25",
+        "40",
+        "50",
+        "75"
+      ],
+      "answer": 2,
+      "explanation": "25% is one-quarter. 200 ÷ 4 = 50."
+    },
+    {
+      "id": "pack-005",
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentages",
+      "level": "Beginner",
+      "question": "What is 5% of 300?",
+      "options": [
+        "10",
+        "15",
+        "20",
+        "25"
+      ],
+      "answer": 1,
+      "explanation": "10% of 300 is 30; half of 30 is 15."
+    },
+    {
+      "id": "pack-006",
+      "subject": "Quantitative Aptitude",
+      "topic": "Ratio and proportion",
+      "level": "Beginner",
+      "question": "Simplify the ratio 6:9.",
+      "options": [
+        "1:2",
+        "2:3",
+        "3:2",
+        "3:4"
+      ],
+      "answer": 1,
+      "explanation": "Divide both terms by 3 to get 2:3."
+    },
+    {
+      "id": "pack-007",
+      "subject": "Reasoning",
+      "topic": "Number series",
+      "level": "Beginner",
+      "question": "Find the next number: 7, 11, 15, 19, ?",
+      "options": [
+        "21",
+        "22",
+        "23",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "Add 4 each time. 19 + 4 = 23."
+    },
+    {
+      "id": "pack-008",
+      "subject": "Reasoning",
+      "topic": "Number series",
+      "level": "Beginner",
+      "question": "Find the next number: 2, 4, 8, 16, ?",
+      "options": [
+        "20",
+        "24",
+        "30",
+        "32"
+      ],
+      "answer": 3,
+      "explanation": "Each term is multiplied by 2."
+    },
+    {
+      "id": "pack-009",
+      "subject": "Reasoning",
+      "topic": "Analogy",
+      "level": "Beginner",
+      "question": "Book is to reading as fork is to:",
+      "options": [
+        "Writing",
+        "Eating",
+        "Sleeping",
+        "Walking"
+      ],
+      "answer": 1,
+      "explanation": "A book is used for reading; a fork is used for eating."
+    },
+    {
+      "id": "pack-010",
+      "subject": "Reasoning",
+      "topic": "Classification",
+      "level": "Beginner",
+      "question": "Choose the odd one out.",
+      "options": [
+        "Apple",
+        "Mango",
+        "Banana",
+        "Carrot"
+      ],
+      "answer": 3,
+      "explanation": "Carrot is generally classified as a vegetable; the others are fruits."
+    },
+    {
+      "id": "pack-011",
+      "subject": "Reasoning",
+      "topic": "Direction sense",
+      "level": "Beginner",
+      "question": "A person faces north and turns right. Which direction is faced?",
+      "options": [
+        "West",
+        "South",
+        "East",
+        "North"
+      ],
+      "answer": 2,
+      "explanation": "A right turn from north points east."
+    },
+    {
+      "id": "pack-012",
+      "subject": "Reasoning",
+      "topic": "Alphabet series",
+      "level": "Beginner",
+      "question": "Which letter comes next: A, C, E, G, ?",
+      "options": [
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "answer": 1,
+      "explanation": "The series skips one letter each time."
+    },
+    {
+      "id": "pack-013",
+      "subject": "English",
+      "topic": "Articles",
+      "level": "Beginner",
+      "question": "Choose the correct article: He ate ___ apple.",
+      "options": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "answer": 1,
+      "explanation": "Use 'an' before a vowel sound. Apple begins with a vowel sound."
+    },
+    {
+      "id": "pack-014",
+      "subject": "English",
+      "topic": "Parts of speech",
+      "level": "Beginner",
+      "question": "In 'The clever student answered', which word is the adjective?",
+      "options": [
+        "The",
+        "clever",
+        "student",
+        "answered"
+      ],
+      "answer": 1,
+      "explanation": "Clever describes the noun student."
+    },
+    {
+      "id": "pack-015",
+      "subject": "English",
+      "topic": "Tenses",
+      "level": "Beginner",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "She is read.",
+        "She reading.",
+        "She is reading.",
+        "She are reading."
+      ],
+      "answer": 2,
+      "explanation": "Present continuous uses is/am/are + verb-ing."
+    },
+    {
+      "id": "pack-016",
+      "subject": "English",
+      "topic": "Prepositions",
+      "level": "Beginner",
+      "question": "The book is ___ the table.",
+      "options": [
+        "on",
+        "at",
+        "by",
+        "from"
+      ],
+      "answer": 0,
+      "explanation": "'On' indicates that the book is resting on the table."
+    },
+    {
+      "id": "pack-017",
+      "subject": "English",
+      "topic": "Vocabulary",
+      "level": "Beginner",
+      "question": "Choose the synonym of 'rapid'.",
+      "options": [
+        "Slow",
+        "Fast",
+        "Weak",
+        "Late"
+      ],
+      "answer": 1,
+      "explanation": "Rapid means fast or quick."
+    },
+    {
+      "id": "pack-018",
+      "subject": "English",
+      "topic": "Subject-verb agreement",
+      "level": "Beginner",
+      "question": "Each student ___ a notebook.",
+      "options": [
+        "have",
+        "has",
+        "are having",
+        "were"
+      ],
+      "answer": 1,
+      "explanation": "Each is singular, so use has."
+    },
+    {
+      "id": "pack-019",
+      "subject": "Banking Awareness & GA",
+      "topic": "Banking basics",
+      "level": "Beginner",
+      "question": "What is a bank deposit?",
+      "options": [
+        "Money placed in an account",
+        "A loan taken",
+        "A bank building",
+        "A tax"
+      ],
+      "answer": 0,
+      "explanation": "A deposit is money placed with a bank."
+    },
+    {
+      "id": "pack-020",
+      "subject": "Banking Awareness & GA",
+      "topic": "Banking basics",
+      "level": "Beginner",
+      "question": "Which service allows money to be sent electronically between accounts?",
+      "options": [
+        "Fund transfer",
+        "Passbook printing",
+        "Locker service",
+        "Cheque book cover"
+      ],
+      "answer": 0,
+      "explanation": "Fund transfer moves money electronically between accounts."
+    },
+    {
+      "id": "pack-021",
+      "subject": "Banking Awareness & GA",
+      "topic": "RBI and its functions",
+      "level": "Beginner",
+      "question": "What is the full form of RBI?",
+      "options": [
+        "Reserve Bank of India",
+        "Rural Bank of India",
+        "Regional Banking Institute",
+        "Reserve Banking Institution"
+      ],
+      "answer": 0,
+      "explanation": "RBI stands for Reserve Bank of India."
+    },
+    {
+      "id": "pack-022",
+      "subject": "Banking Awareness & GA",
+      "topic": "Types of banks",
+      "level": "Beginner",
+      "question": "Which bank mainly serves its account holders with everyday banking services?",
+      "options": [
+        "Commercial bank",
+        "Central bank only",
+        "Development authority",
+        "Stock exchange"
+      ],
+      "answer": 0,
+      "explanation": "Commercial banks provide services such as deposits, loans and payments."
+    },
+    {
+      "id": "pack-023",
+      "subject": "Banking Awareness & GA",
+      "topic": "Financial awareness",
+      "level": "Beginner",
+      "question": "What does ATM commonly allow a customer to do?",
+      "options": [
+        "Withdraw cash",
+        "Print currency",
+        "Approve laws",
+        "Set interest rates"
+      ],
+      "answer": 0,
+      "explanation": "An ATM commonly provides cash withdrawal and other account services."
+    },
+    {
+      "id": "pack-024",
+      "subject": "Banking Awareness & GA",
+      "topic": "Banking basics",
+      "level": "Beginner",
+      "question": "What is a loan?",
+      "options": [
+        "Money borrowed and repayable",
+        "A gift",
+        "A bank deposit",
+        "A type of currency note"
+      ],
+      "answer": 0,
+      "explanation": "A loan is borrowed money that must be repaid under agreed terms."
+    },
+    {
+      "id": "pack-025",
+      "subject": "Mental Maths",
+      "topic": "Addition and subtraction",
+      "level": "Beginner",
+      "question": "48 + 32 = ?",
+      "options": [
+        "70",
+        "80",
+        " Content",
+        "90"
+      ],
+      "answer": 1,
+      "explanation": "48 + 32 = 80."
+    },
+    {
+      "id": "pack-026",
+      "subject": "Mental Maths",
+      "topic": "Addition and subtraction",
+      "level": "Beginner",
+      "question": "100 − 46 = ?",
+      "options": [
+        "44",
+        "54",
+        "64",
+        "56"
+      ],
+      "answer": 1,
+      "explanation": "100 − 40 = 60; 60 − 6 = 54."
+    },
+    {
+      "id": "pack-027",
+      "subject": "Mental Maths",
+      "topic": "Multiplication",
+      "level": "Beginner",
+      "question": "12 × 5 = ?",
+      "options": [
+        "50",
+        "55",
+        "60",
+        "65"
+      ],
+      "answer": 2,
+      "explanation": "12 × 5 = 60."
+    },
+    {
+      "id": "pack-028",
+      "subject": "Mental Maths",
+      "topic": "Division",
+      "level": "Beginner",
+      "question": "84 ÷ 7 = ?",
+      "options": [
+        "10",
+        "11",
+        "12",
+        "13"
+      ],
+      "answer": 2,
+      "explanation": "7 × 12 = 84, so 84 ÷ 7 = 12."
+    },
+    {
+      "id": "pack-029",
+      "subject": "Mental Maths",
+      "topic": "Squares",
+      "level": "Beginner",
+      "question": "What is 9 squared?",
+      "options": [
+        "18",
+        "27",
+        "72",
+        "81"
+      ],
+      "answer": 3,
+      "explanation": "9 squared means 9 × 9 = 81."
+    },
+    {
+      "id": "pack-030",
+      "subject": "Mental Maths",
+      "topic": "Quick calculations",
+      "level": "Beginner",
+      "question": "25 + 25 + 25 = ?",
+      "options": [
+        "50",
+        "65",
+        "75",
+        "100"
+      ],
+      "answer": 2,
+      "explanation": "Three groups of 25 make 75."
+    },
+    {
+      "id": "pack-031",
+      "subject": "Fractions",
+      "topic": "Numerator and denominator",
+      "level": "Beginner",
+      "question": "In 5/8, what is the numerator?",
+      "options": [
+        "5",
+        "8",
+        "13",
+        "3"
+      ],
+      "answer": 0,
+      "explanation": "The numerator is the top number, which is 5."
+    },
+    {
+      "id": "pack-032",
+      "subject": "Fractions",
+      "topic": "Equivalent fractions",
+      "level": "Beginner",
+      "question": "Which fraction is equivalent to 2/3?",
+      "options": [
+        "3/4",
+        "4/6",
+        "2/5",
+        "5/6"
+      ],
+      "answer": 1,
+      "explanation": "Multiply numerator and denominator by 2: 4/6."
+    },
+    {
+      "id": "pack-033",
+      "subject": "Fractions",
+      "topic": "Comparing fractions",
+      "level": "Beginner",
+      "question": "Which is greater?",
+      "options": [
+        "1/2",
+        "1/4",
+        "They are equal",
+        "Cannot compare"
+      ],
+      "answer": 0,
+      "explanation": "One-half is greater than one-quarter."
+    },
+    {
+      "id": "pack-034",
+      "subject": "Fractions",
+      "topic": "Addition and subtraction",
+      "level": "Beginner",
+      "question": "1/5 + 2/5 = ?",
+      "options": [
+        "1/5",
+        "2/5",
+        "3/5",
+        "3/10"
+      ],
+      "answer": 2,
+      "explanation": "Same denominator: add numerators, 1 + 2 = 3."
+    },
+    {
+      "id": "pack-035",
+      "subject": "Fractions",
+      "topic": "Fractions to percentages",
+      "level": "Beginner",
+      "question": "1/2 is equal to which percentage?",
+      "options": [
+        "10%",
+        "25%",
+        "50%",
+        "75%"
+      ],
+      "answer": 2,
+      "explanation": "1/2 × 100 = 50%."
+    },
+    {
+      "id": "pack-036",
+      "subject": "Fractions",
+      "topic": "Meaning of fractions",
+      "level": "Beginner",
+      "question": "A whole is divided into 4 equal parts. Two parts are selected. What fraction is selected?",
+      "options": [
+        "1/4",
+        "2/4",
+        "3/4",
+        "4/2"
+      ],
+      "answer": 1,
+      "explanation": "Two of four equal parts are selected, so the fraction is 2/4."
+    }
   ],
-  "pyq": []
+  "pyq": [],
+  "lessons": [
+    {
+      "id": "lesson-quant-percentages-basics",
+      "subject": "Quantitative Aptitude",
+      "topic": "Percentages",
+      "level": "Beginner",
+      "explanation": "Percent means per hundred. The symbol % means divided by 100. So 25% means 25 out of 100, or 25/100. To find a percentage of a number, convert the percentage into a fraction and multiply. Example: 10% of 200 = (10/100) × 200 = 20. Start by understanding 10%, 25%, 50% and 75% before learning exam shortcuts.",
+      "prerequisites": [
+        "Basic multiplication",
+        "Basic division",
+        "Understanding one-half and one-quarter"
+      ],
+      "formulas": [
+        "x% = x/100",
+        "x% of N = (x/100) × N",
+        "10% of a number = number ÷ 10",
+        "50% of a number = number ÷ 2",
+        "25% of a number = number ÷ 4",
+        "75% of a number = 3/4 of the number"
+      ],
+      "examples": [
+        "10% of 300 = 300 ÷ 10 = 30.",
+        "50% of 80 = 80 ÷ 2 = 40.",
+        "25% of 200 = 200 ÷ 4 = 50.",
+        "75% of 100 = 3 × 25 = 75."
+      ],
+      "keyPoints": [
+        "Percent always means out of 100.",
+        "50% is one-half.",
+        "25% is one-quarter.",
+        "75% is three-quarters."
+      ],
+      "shortcuts": [
+        "Find 10% by dividing by 10.",
+        "Find 5% by finding 10% and taking half.",
+        "Find 1% by dividing by 100."
+      ],
+      "commonMistakes": [
+        "Do not confuse 25% with 25.",
+        "Do not divide by 10 when finding 50%.",
+        "Write the base number clearly before calculating."
+      ]
+    },
+    {
+      "id": "lesson-fractions-introduction",
+      "subject": "Fractions",
+      "topic": "Meaning of fractions",
+      "level": "Beginner",
+      "explanation": "A fraction represents part of a whole. It has two parts: numerator on top and denominator below. In 3/4, 3 is the numerator and 4 is the denominator. If a whole is divided into four equal parts and three parts are selected, the fraction is 3/4.",
+      "prerequisites": [
+        "Basic division",
+        "Counting equal parts"
+      ],
+      "formulas": [
+        "Fraction = Numerator / Denominator",
+        "A denominator cannot be zero.",
+        "A fraction with numerator smaller than denominator is a proper fraction."
+      ],
+      "examples": [
+        "1/2 means one of two equal parts.",
+        "3/4 means three of four equal parts.",
+        "2/5 means two of five equal parts."
+      ],
+      "keyPoints": [
+        "Numerator tells how many parts are selected.",
+        "Denominator tells the total number of equal parts.",
+        "The denominator must not be zero."
+      ],
+      "shortcuts": [
+        "Read 1/2 as one-half.",
+        "Read 1/4 as one-quarter.",
+        "Equivalent fractions have the same value."
+      ],
+      "commonMistakes": [
+        "Do not interchange numerator and denominator.",
+        "Parts must be equal-sized.",
+        "Never use zero as a denominator."
+      ]
+    },
+    {
+      "id": "lesson-reasoning-number-series",
+      "subject": "Reasoning",
+      "topic": "Number series",
+      "level": "Beginner",
+      "explanation": "A number series is a sequence arranged by a rule. Compare consecutive numbers to find the pattern. First check addition or subtraction, then multiplication or division. If differences change, compare the differences again.",
+      "prerequisites": [
+        "Basic addition",
+        "Basic subtraction",
+        "Multiplication tables"
+      ],
+      "formulas": [
+        "Common difference = Later term − Earlier term",
+        "Next term = Current term + Common difference"
+      ],
+      "examples": [
+        "4, 7, 10, 13: add 3 each time, so next is 16.",
+        "20, 18, 16, 14: subtract 2 each time, so next is 12."
+      ],
+      "keyPoints": [
+        "Write the differences below the series.",
+        "Check whether the same operation repeats.",
+        "Do not guess before checking the pattern."
+      ],
+      "shortcuts": [
+        "Check differences first.",
+        "For multiplication patterns, divide consecutive terms."
+      ],
+      "commonMistakes": [
+        "Assuming every series uses addition.",
+        "Ignoring a changing difference."
+      ]
+    },
+    {
+      "id": "lesson-english-sva",
+      "subject": "English",
+      "topic": "Subject-verb agreement",
+      "level": "Beginner",
+      "explanation": "A verb must agree with its subject. In the simple present tense, he, she and it generally take a verb ending in s or es. I, you, we and they generally use the base verb. Example: She works; they work.",
+      "prerequisites": [
+        "Recognising subjects",
+        "Basic verbs",
+        "Singular and plural nouns"
+      ],
+      "formulas": [
+        "He/She/It + verb-s/es: She reads.",
+        "I/You/We/They + base verb: They read."
+      ],
+      "examples": [
+        "He goes to college.",
+        "They go to college.",
+        "The officer checks the form."
+      ],
+      "keyPoints": [
+        "Find the subject before choosing the verb.",
+        "A singular subject generally takes a singular verb.",
+        "A plural subject generally takes a plural verb."
+      ],
+      "shortcuts": [
+        "Replace the subject with he or they to test the verb."
+      ],
+      "commonMistakes": [
+        "Writing 'She go'.",
+        "Choosing a verb based on the nearest noun instead of the actual subject."
+      ]
+    },
+    {
+      "id": "lesson-banking-basics",
+      "subject": "Banking Awareness & GA",
+      "topic": "Banking basics",
+      "level": "Beginner",
+      "explanation": "A bank is a financial institution that accepts deposits and provides services such as lending, payments and money transfers. Deposits are recorded in customer accounts. Banks must follow applicable regulations and protect customer information.",
+      "prerequisites": [
+        "Understanding money",
+        "Basic addition and subtraction"
+      ],
+      "formulas": [
+        "Simple interest = (Principal × Rate × Time) / 100"
+      ],
+      "examples": [
+        "If a customer deposits money into a savings account, the bank records the deposit in that account.",
+        "A loan is money borrowed and must be repaid according to agreed terms."
+      ],
+      "keyPoints": [
+        "Deposits are money received by a bank.",
+        "Loans are credit provided to borrowers.",
+        "Banks facilitate payments and financial transactions."
+      ],
+      "shortcuts": [
+        "Remember the three basic functions: deposits, lending and payments."
+      ],
+      "commonMistakes": [
+        "Thinking every bank account has identical features.",
+        "Confusing a deposit with a loan."
+      ]
+    },
+    {
+      "id": "lesson-mental-maths-addition",
+      "subject": "Mental Maths",
+      "topic": "Addition and subtraction",
+      "level": "Beginner",
+      "explanation": "Mental addition and subtraction can be made easier by splitting numbers into tens and ones. Add or subtract the tens first, then the remaining units. Check the result using the reverse operation.",
+      "prerequisites": [
+        "Place value",
+        "Basic addition tables"
+      ],
+      "formulas": [
+        "a + b = b + a",
+        "a − b = a + (−b)",
+        "Check subtraction: Difference + Subtracted number = Original number"
+      ],
+      "examples": [
+        "38 + 24 = 38 + 20 + 4 = 62.",
+        "75 − 28 = 75 − 20 − 8 = 47."
+      ],
+      "keyPoints": [
+        "Keep track of place value.",
+        "Estimate to check whether the answer is reasonable.",
+        "Use addition to check subtraction."
+      ],
+      "shortcuts": [
+        "Add 9 by adding 10 and subtracting 1.",
+        "Subtract 19 by subtracting 20 and adding 1."
+      ],
+      "commonMistakes": [
+        "Forgetting to carry tens.",
+        "Subtracting the smaller digit from the larger digit without considering place value."
+      ]
+    },
+    {
+      "id": "lesson-fractions-equivalent",
+      "subject": "Fractions",
+      "topic": "Equivalent fractions",
+      "level": "Beginner",
+      "explanation": "Equivalent fractions have the same value even when their numerators and denominators differ. Multiply or divide both numerator and denominator by the same non-zero number to create an equivalent fraction.",
+      "prerequisites": [
+        "Meaning of fractions",
+        "Numerator and denominator",
+        "Multiplication"
+      ],
+      "formulas": [
+        "a/b = (a × k)/(b × k), where k is non-zero",
+        "Simplify by dividing numerator and denominator by a common factor."
+      ],
+      "examples": [
+        "1/2 = 2/4 because both numerator and denominator are multiplied by 2.",
+        "6/8 = 3/4 because both parts are divided by 2."
+      ],
+      "keyPoints": [
+        "Multiply or divide both parts by the same number.",
+        "The denominator cannot be zero.",
+        "Equivalent fractions represent the same quantity."
+      ],
+      "shortcuts": [
+        "Look for a common factor to simplify."
+      ],
+      "commonMistakes": [
+        "Changing only the numerator.",
+        "Changing only the denominator."
+      ]
+    },
+    {
+      "id": "lesson-quant-number-system",
+      "subject": "Quantitative Aptitude",
+      "topic": "Number system",
+      "level": "Beginner",
+      "explanation": "Numbers can be classified as natural numbers, whole numbers, integers and rational numbers. Natural numbers begin at 1. Whole numbers include 0. Integers include negative numbers, zero and positive numbers. Rational numbers can be written as a/b where b is not zero.",
+      "prerequisites": [
+        "Counting",
+        "Basic arithmetic"
+      ],
+      "formulas": [
+        "Even number: divisible by 2",
+        "Odd number: not divisible by 2",
+        "Rational number = a/b, b ≠ 0"
+      ],
+      "examples": [
+        "5 is a natural number and an integer.",
+        "0 is a whole number and an integer.",
+        "-3 is an integer.",
+        "3/4 is a rational number."
+      ],
+      "keyPoints": [
+        "Zero is a whole number.",
+        "Negative numbers are integers.",
+        "Every integer is rational because it can be written over 1."
+      ],
+      "shortcuts": [
+        "A number ending in 0, 2, 4, 6 or 8 is even."
+      ],
+      "commonMistakes": [
+        "Calling negative numbers natural numbers.",
+        "Forgetting that zero is a whole number."
+      ]
+    }
+  ],
+  "currentAffairs": []
 }

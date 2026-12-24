@@ -1252,9 +1252,10 @@
       init_esm();
       init_esm2();
       var KEY = "bso_data_v2";
+      var CONTENT_KEY = "bso_content_v1";
       var FEED_URL = "https://raw.githubusercontent.com/Doom6769/BANKING-STUDY-OS/main/content/daily.json";
       var LEVELS = ["Beginner", "Easy", "Moderate", "Exam", "Advanced"];
-      var content = { daily: [], subjects: [], practice: [], pyq: [] };
+      var content = { daily: [], subjects: [], practice: [], pyq: [], lessons: [], currentAffairs: [] };
       var state = loadState();
       var currentQuestions = [];
       var currentIndex = 0;
@@ -1276,6 +1277,9 @@
       }
       function saveState() {
         localStorage.setItem(KEY, JSON.stringify(state));
+      }
+      function saveContent() {
+        localStorage.setItem(CONTENT_KEY, JSON.stringify(content));
       }
       function localDate(d = /* @__PURE__ */ new Date()) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -1307,13 +1311,15 @@
           ...b,
           daily: mergeArray(a.daily, b.daily),
           practice: mergeArray(a.practice, b.practice),
+          lessons: mergeArray(a.lessons, b.lessons),
+          currentAffairs: mergeArray(a.currentAffairs, b.currentAffairs),
           subjects: b.subjects?.length ? b.subjects : a.subjects,
           pyq: mergeArray(a.pyq, b.pyq)
         };
       }
       function getTodayLesson() {
         const day = dayNumber();
-        return content.daily.find((x) => Number(x.day) === day) || content.daily[day - 1] || null;
+        return content.daily.find((x) => Number(x.day) === day) || null;
       }
       function masteryKey(q) {
         return q.topic || q.subject || "General";
@@ -1355,7 +1361,17 @@
           if (r.ok) content = await r.json();
         } catch {
         }
-        if (state.content) content = mergeContent(content, state.content);
+        try {
+          const cached = localStorage.getItem(CONTENT_KEY);
+          if (cached) content = mergeContent(content, JSON.parse(cached));
+        } catch {
+        }
+        if (state.content) {
+          content = mergeContent(content, state.content);
+          saveContent();
+          delete state.content;
+          saveState();
+        }
         if (!state.startDate) {
           state.startDate = localDate();
           saveState();
@@ -1412,12 +1428,30 @@
       function openTopic(topic, subject) {
         const box = document.querySelector("#lesson");
         const m = getMastery(topic);
-        const related = content.practice.filter((q) => q.topic === topic || q.subject === subject);
+        const lesson = content.lessons.find(
+          (x) => String(x.topic || "").toLowerCase() === topic.toLowerCase() && (!x.subject || x.subject === subject)
+        );
+        const related = content.practice.filter(
+          (q) => q.topic === topic && q.subject === subject
+        );
+        const list = (title, items) => items?.length ? `<div class="item"><h3>${esc(title)}</h3>${items.map((x) => `<p>\u2022 ${esc(x)}</p>`).join("")}</div>` : "";
         box.innerHTML = `<button class="secondary" id="backTopics">\u2190 Back to topics</button>
-    <span class="tag">${esc(subject)}</span><h2>${esc(topic)}</h2>
-    <div class="item"><h3>Your progress</h3><p>Level: ${LEVELS[m.level]}</p>
+    <span class="tag">${esc(subject)} \xB7 ${esc(lesson?.level || "BEGINNER")}</span>
+    <h2>${esc(topic)}</h2>
+    <div class="item"><h3>Your progress</h3>
+    <p>Level: ${LEVELS[m.level]}</p>
     <p>Questions attempted: ${m.attempts} \xB7 Accuracy: ${m.attempts ? Math.round(m.correct / m.attempts * 100) + "%" : "Not tested"}</p></div>
-    ${related.length ? "<p>Related practice questions are available in Practice.</p>" : '<p class="muted">A detailed lesson for this topic will appear when its verified lesson pack is imported or downloaded. No placeholder explanation is presented as a real lesson.</p>'}`;
+    ${lesson ? `
+      <div class="item"><h3>Concept</h3><p>${esc(lesson.explanation || "")}</p></div>
+      ${list("Prerequisites", lesson.prerequisites)}
+      ${list("Important formulas", lesson.formulas)}
+      ${list("Key points", lesson.keyPoints)}
+      ${list("Solved examples", lesson.examples)}
+      ${list("Shortcuts and tips", lesson.shortcuts)}
+      ${list("Common mistakes", lesson.commonMistakes)}
+      ${lesson.source ? `<p class="muted">Reference: ${esc(lesson.source)} ${esc(lesson.sourceDate || "")}</p>` : ""}
+    ` : '<p class="muted">This topic lesson is not in the downloaded pack yet. Existing study material remains available.</p>'}
+    ${related.length ? `<div class="item"><h3>Topic practice</h3><p>${related.length} questions available. Open Practice and select ${esc(subject)}.</p></div>` : ""}`;
         box.scrollIntoView({ behavior: "smooth" });
         document.querySelector("#backTopics").onclick = () => openSubject(content.subjects.find((s2) => s2.name === subject)?.id);
       }
@@ -1440,6 +1474,8 @@
         area.innerHTML = `<div class="panel"><span class="tag">DAY ${dayNumber()} \xB7 ${esc(lesson.level || "Beginner")}</span>
     <h2>${esc(lesson.title)}</h2><p>${esc(lesson.lesson || "")}</p>
     ${(lesson.examples || []).map((x) => `<div class="item"><b>Example</b><p>${esc(x)}</p></div>`).join("")}
+    ${(lesson.formulas || []).length ? `<div class="item"><h3>Formulas</h3>${lesson.formulas.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
+    ${(lesson.keyPoints || []).length ? `<div class="item"><h3>Remember</h3>${lesson.keyPoints.map((x) => `<p>\u2022 ${esc(x)}</p>`).join("")}</div>` : ""}
     ${(lesson.vocabulary || []).length ? `<h3>Today's vocabulary</h3>${lesson.vocabulary.map((v) => `<div class="item"><b>${esc(v.word)}</b><p>${esc(v.meaning)}</p><p>${esc(v.example || "")}</p></div>`).join("")}` : ""}
     ${lesson.source ? `<p class="muted">Source: ${esc(lesson.source)} \xB7 ${esc(lesson.sourceDate || "")}</p>` : ""}
     </div>${questions.map((q) => questionHTML(q)).join("")}`;
@@ -1517,7 +1553,7 @@
           const fresh = await r.json();
           if (fresh.schemaVersion !== 1) throw Error("Unsupported content version");
           content = mergeContent(content, fresh);
-          state.content = content;
+          saveContent();
           state.lastUpdate = (/* @__PURE__ */ new Date()).toISOString();
           saveState();
           render();
@@ -1558,7 +1594,7 @@
             if (!confirm("Restore this backup? Current progress will be replaced.")) return;
             state = data.progress;
             if (data.content) content = mergeContent(content, data.content);
-            state.content = content;
+            saveContent();
             saveState();
             render();
             toast("Backup restored.");
@@ -1566,7 +1602,7 @@
             const pack = data.content || data;
             if (!confirm("Import this content pack and keep your progress?")) return;
             content = mergeContent(content, pack);
-            state.content = content;
+            saveContent();
             saveState();
             render();
             toast("Content pack imported and saved offline.");
