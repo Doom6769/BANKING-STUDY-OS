@@ -1511,28 +1511,43 @@
       }
       function answerQuestion(btn) {
         if (answered) return;
-        answered = true;
         const item = btn.closest("[data-qid]");
-        const q = [...content.daily.flatMap((x) => x.questions?.length ? x.questions : [x]), ...content.practice].find((x) => x.id === item.dataset.qid);
-        if (!q) return;
-        const correct = Number(btn.dataset.answer) === q.answer;
+        if (!item) return;
+        const q = [...content.daily.flatMap((x) => x.questions?.length ? x.questions : [x]), ...content.practice].find((x) => String(x.id) === String(item.dataset.qid));
+        if (!q) {
+          const f3 = item.querySelector(".feedback");
+          if (f3) {
+            f3.classList.remove("hidden");
+            f3.textContent = "Question data not found. Please refresh content.";
+          }
+          return;
+        }
+        answered = true;
+        const correct = Number(btn.dataset.answer) === Number(q.answer);
         if (correct && document.querySelector("#practiceArea [data-qid]")) score++;
         item.querySelectorAll(".option").forEach((b, i) => {
           b.disabled = true;
-          if (i === q.answer) b.classList.add("selected");
+          if (i === Number(q.answer)) b.classList.add("selected");
         });
         const f2 = item.querySelector(".feedback");
-        f2.classList.remove("hidden");
-        f2.classList.toggle("wrong", !correct);
-        f2.textContent = (correct ? "Correct! " : "Not quite. ") + (q.explanation || "Review the correct answer.");
+        if (f2) {
+          f2.classList.remove("hidden");
+          f2.classList.toggle("wrong", !correct);
+          f2.textContent = (correct ? "Correct! " : "Not quite. ") + (q.explanation || "Review the correct answer.");
+        }
         recordAnswer(q, correct);
         if (item.closest("#dailyQuestions")) {
           if (!document.querySelector("#dailyQuestions .option:not(:disabled)")) {
             if (!state.completed.includes(localDate())) state.completed.push(localDate());
             saveState();
-            document.querySelector("#dailyStatus").textContent = "COMPLETED";
+            const status = document.querySelector("#dailyStatus");
+            if (status) status.textContent = "COMPLETED";
+            toast("Daily questions completed!");
           }
-        } else document.querySelector("#nextQuestion").classList.remove("hidden");
+        } else {
+          const next = document.querySelector("#nextQuestion");
+          if (next) next.classList.remove("hidden");
+        }
       }
       function nextQuestion() {
         currentIndex++;

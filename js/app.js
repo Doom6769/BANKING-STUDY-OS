@@ -216,22 +216,41 @@ function showPracticeQuestion(){
 }
 function answerQuestion(btn){
   if(answered)return;
-  answered=true;
   const item=btn.closest('[data-qid]');
-  const q=[...content.daily.flatMap(x=>x.questions?.length?x.questions:[x]),...content.practice].find(x=>x.id===item.dataset.qid);
-  if(!q)return;
-  const correct=Number(btn.dataset.answer)===q.answer;
+  if(!item)return;
+  const q=[...content.daily.flatMap(x=>x.questions?.length?x.questions:[x]),...content.practice]
+    .find(x=>String(x.id)===String(item.dataset.qid));
+  if(!q){
+    const f=item.querySelector('.feedback');
+    if(f){f.classList.remove('hidden');f.textContent='Question data not found. Please refresh content.'}
+    return;
+  }
+  answered=true;
+  const correct=Number(btn.dataset.answer)===Number(q.answer);
   if(correct&&document.querySelector('#practiceArea [data-qid]'))score++;
-  item.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('selected')});
-  const f=item.querySelector('.feedback');f.classList.remove('hidden');f.classList.toggle('wrong',!correct);
-  f.textContent=(correct?'Correct! ':'Not quite. ')+(q.explanation||'Review the correct answer.');
+  item.querySelectorAll('.option').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===Number(q.answer))b.classList.add('selected');
+  });
+  const f=item.querySelector('.feedback');
+  if(f){
+    f.classList.remove('hidden');
+    f.classList.toggle('wrong',!correct);
+    f.textContent=(correct?'Correct! ':'Not quite. ')+(q.explanation||'Review the correct answer.');
+  }
   recordAnswer(q,correct);
   if(item.closest('#dailyQuestions')){
     if(!document.querySelector('#dailyQuestions .option:not(:disabled)')){
       if(!state.completed.includes(localDate()))state.completed.push(localDate());
-      saveState();document.querySelector('#dailyStatus').textContent='COMPLETED';
+      saveState();
+      const status=document.querySelector('#dailyStatus');
+      if(status)status.textContent='COMPLETED';
+      toast('Daily questions completed!');
     }
-  }else document.querySelector('#nextQuestion').classList.remove('hidden');
+  }else{
+    const next=document.querySelector('#nextQuestion');
+    if(next)next.classList.remove('hidden');
+  }
 }
 function nextQuestion(){currentIndex++;showPracticeQuestion()}
 async function refreshContent(){
