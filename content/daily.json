@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.12.24.1",
+  "publishedAt": "2026-12-24",
+  "daily": [
+    {"id":"d1","subject":"Quantitative Aptitude","level":"Beginner","title":"Understanding percentages","lesson":"Percent means per hundred. 10% means 10 out of 100. To find 10% of a number, divide it by 10. Example: 10% of 250 = 25.","question":"What is 10% of 300?","options":["3","30","300","33"],"answer":1,"explanation":"10% means one-tenth. 300 ÷ 10 = 30."},
+    {"id":"d2","subject":"Reasoning","level":"Beginner","title":"Number series basics","lesson":"A number series follows a pattern. First compare the difference between consecutive numbers. Example: 2, 4, 6, 8 increases by 2 each time.","question":"Find the next number: 3, 6, 9, 12, ?","options":["13","14","15","18"],"answer":2,"explanation":"Each number increases by 3. 12 + 3 = 15."},
+    {"id":"d3","subject":"English","level":"Beginner","title":"Subject and verb agreement","lesson":"A singular subject generally takes a singular verb. Example: He works. A plural subject generally takes a plural verb. Example: They work.","question":"Choose the correct sentence.","options":["She go to college.","She goes to college.","She going to college.","She gone to college."],"answer":1,"explanation":"With the singular subject 'She', use 'goes' in the simple present tense."}
+  ],
+  "subjects": [
+    {"id":"quant","name":"Quantitative Aptitude","icon":"∑","topics":["Number system","Basic calculations","Fractions","Percentages","Ratio and proportion","Average","Profit and loss","Simple and compound interest","Time and work","Speed, time and distance","Data interpretation"]},
+    {"id":"reason","name":"Reasoning","icon":"◇","topics":["Analogy","Classification","Number series","Alphabet series","Coding and decoding","Direction sense","Blood relations","Ranking","Syllogism","Inequality","Puzzles and seating arrangement"]},
+    {"id":"english","name":"English","icon":"A","topics":["Parts of speech","Articles","Tenses","Subject-verb agreement","Prepositions","Vocabulary","Error detection","Cloze test","Reading comprehension"]},
+    {"id":"banking","name":"Banking Awareness & GA","icon":"₹","topics":["Banking basics","RBI and its functions","Types of banks","Monetary policy","Financial awareness","Government schemes","Current affairs"]},
+    {"id":"mental","name":"Mental Maths","icon":"⚡","topics":["Addition and subtraction","Multiplication","Division","Squares","Quick calculations"]},
+    {"id":"fractions","name":"Fractions","icon":"½","topics":["Meaning of fractions","Numerator and denominator","Equivalent fractions","Comparing fractions","Addition and subtraction","Fractions to percentages"]}
+  ],
+  "practice": [
+    {"id":"q1","subject":"Quantitative Aptitude","level":"Beginner","question":"What is 50% of 80?","options":["20","30","40","50"],"answer":2,"explanation":"50% means half. Half of 80 is 40."},
+    {"id":"q2","subject":"Quantitative Aptitude","level":"Beginner","question":"What is 1/2 of 36?","options":["12","16","18","20"],"answer":2,"explanation":"36 ÷ 2 = 18."},
+    {"id":"q3","subject":"Fractions","level":"Beginner","question":"Which fraction is equal to 1/2?","options":["1/3","2/4","3/5","2/3"],"answer":1,"explanation":"Multiply numerator and denominator of 1/2 by 2: 2/4."},
+    {"id":"q4","subject":"Reasoning","level":"Beginner","question":"Find the next number: 5, 10, 15, 20, ?","options":["22","24","25","30"],"answer":2,"explanation":"The pattern adds 5 each time. 20 + 5 = 25."},
+    {"id":"q5","subject":"English","level":"Beginner","question":"Choose the correct word: They ___ playing.","options":["is","am","are","was"],"answer":2,"explanation":"'They' is plural, so use 'are'."},
+    {"id":"q6","subject":"Banking Awareness & GA","level":"Beginner","question":"What does ATM stand for?","options":["Automated Teller Machine","Automatic Transfer Method","Any Time Money","Account Transfer Machine"],"answer":0,"explanation":"ATM stands for Automated Teller Machine."},
+    {"id":"q7","subject":"Mental Maths","level":"Beginner","question":"Calculate 25 + 35.","options":["50","55","60","65"],"answer":2,"explanation":"25 + 35 = 60."}
+  ],
+  "pyq": []
+}

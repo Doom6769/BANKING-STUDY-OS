@@ -1,0 +1,275 @@
+import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
+import { Share } from '@capacitor/share';
+
+const KEY='bso_data_v2';
+const FEED_URL='';
+const LEVELS=['Beginner','Easy','Moderate','Exam','Advanced'];
+let content={daily:[],subjects:[],practice:[],pyq:[]};
+let state=loadState();
+let currentQuestions=[],currentIndex=0,score=0,answered=false;
+
+function loadState(){
+  try{
+    return JSON.parse(localStorage.getItem(KEY))||{
+      completed:[],answers:{},mastery:{},lastUpdate:null,
+      startDate:localDate(),content:null
+    };
+  }catch{
+    return {completed:[],answers:{},mastery:{},lastUpdate:null,startDate:localDate(),content:null};
+  }
+}
+function saveState(){localStorage.setItem(KEY,JSON.stringify(state))}
+function localDate(d=new Date()){
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+function dayNumber(){
+  const a=new Date(state.startDate+'T00:00:00');
+  const b=new Date(localDate()+'T00:00:00');
+  return Math.max(1,Math.floor((b-a)/86400000)+1);
+}
+function esc(s=''){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toast(s){
+  const el=document.querySelector('#toast');
+  el.textContent=s;el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+function mergeArray(a=[],b=[]){
+  const m=new Map(a.map(x=>[x.id,x]));
+  b.forEach(x=>{if(x&&x.id)m.set(x.id,x)});
+  return [...m.values()];
+}
+function mergeContent(a,b){
+  return {
+    ...a,...b,
+    daily:mergeArray(a.daily,b.daily),
+    practice:mergeArray(a.practice,b.practice),
+    subjects:b.subjects?.length?b.subjects:a.subjects,
+    pyq:mergeArray(a.pyq,b.pyq)
+  };
+}
+function getTodayLesson(){
+  const day=dayNumber();
+  return content.daily.find(x=>Number(x.day)===day) || content.daily[day-1] || null;
+}
+function masteryKey(q){return q.topic||q.subject||'General'}
+function getMastery(key){return state.mastery[key]||{correct:0,attempts:0,streak:0,level:0}}
+function recordAnswer(q,correct){
+  const key=masteryKey(q),m=getMastery(key);
+  m.attempts++;
+  if(correct){m.correct++;m.streak++}
+  else m.streak=0;
+  const rate=m.correct/m.attempts;
+  if(m.attempts>=5&&rate>=0.8&&m.streak>=3&&m.level<4){
+    m.level++;m.streak=0;
+    toast('Great progress! '+key+' moved to '+LEVELS[m.level]+'.');
+  }else if(m.attempts>=5&&rate<0.45&&m.level>0){
+    m.level--;m.streak=0;
+    toast('Revision recommended for '+key+'.');
+  }
+  state.mastery[key]=m;
+  state.answers[q.id]={correct,at:Date.now()};
+  saveState();
+}
+function currentLevel(subject){
+  const related=Object.entries(state.mastery).filter(([k])=>k===subject);
+  if(!related.length)return 'Beginner';
+  const avg=related.reduce((n,[,m])=>n+m.level,0)/related.length;
+  return LEVELS[Math.max(0,Math.min(4,Math.floor(avg)))];
+}
+async function init(){
+  document.querySelector('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  try{
+    const r=await fetch('content/daily.json');
+    if(r.ok)content=await r.json();
+  }catch{}
+  if(state.content)content=mergeContent(content,state.content);
+  if(!state.startDate){state.startDate=localDate();saveState()}
+  render();
+  checkNetwork();
+  window.addEventListener('online',()=>{checkNetwork();refreshContent()});
+  window.addEventListener('offline',checkNetwork);
+}
+function checkNetwork(){
+  document.querySelector('#network').textContent=navigator.onLine?'ONLINE':'OFFLINE READY';
+}
+function render(){
+  renderSubjects();renderStudy();renderDaily();renderPyq();
+  const lesson=getTodayLesson();
+  document.querySelector('#dailyTitle').textContent=lesson?.title||'Offline content pack needed';
+  document.querySelector('#dailyText').textContent=lesson?.lesson||`Day ${dayNumber()} is not downloaded yet. Connect to the internet and check for a new content pack.`;
+  document.querySelector('#dailyStatus').textContent=state.completed.includes(localDate())?'COMPLETED':'DAY '+dayNumber();
+  document.querySelector('#lastUpdate').textContent=state.lastUpdate?'UPDATED':'SAVED LOCALLY';
+  document.querySelector('#storageInfo').textContent=`Completed days: ${state.completed.length}. Learning progress and downloaded content are stored on this device.`;
+  document.querySelector('#practiceSubject').innerHTML=['All subjects',...content.subjects.map(s=>s.name)].map((s,i)=>`<option value="${i===0?'All':esc(s)}">${esc(s)}</option>`).join('');
+}
+function renderSubjects(){
+  document.querySelector('#subjectGrid').innerHTML=content.subjects.map(s=>`
+    <button class="subject" data-subject="${esc(s.id)}">
+      <span class="symbol">${esc(s.icon||'•')}</span>
+      <strong>${esc(s.name)}</strong><small>${s.topics.length} topics</small>
+    </button>`).join('');
+}
+function renderStudy(){
+  document.querySelector('#studyList').innerHTML=content.subjects.map(s=>`
+    <div class="item"><span class="tag">${esc(s.id.toUpperCase())}</span>
+    <h3>${esc(s.name)}</h3><p>${s.topics.length} learning topics · ${currentLevel(s.name)}</p>
+    <button class="secondary" data-subject="${esc(s.id)}">Explore topics</button></div>`).join('');
+}
+function openSubject(id){
+  const s=content.subjects.find(x=>x.id===id);if(!s)return;
+  const box=document.querySelector('#lesson');box.classList.remove('hidden');
+  box.innerHTML=`<span class="tag">SUBJECT · ${esc(currentLevel(s.name))}</span>
+    <h2>${esc(s.name)}</h2>
+    ${s.topics.map((t,i)=>`<div class="item"><h3>${i+1}. ${esc(t)}</h3>
+    <p>Mastery: ${getMastery(t).attempts?Math.round(getMastery(t).correct/getMastery(t).attempts*100)+'%':'Not tested yet'}</p>
+    <button class="secondary" data-topic="${esc(t)}" data-subject-name="${esc(s.name)}">Open topic</button></div>`).join('')}`;
+  box.scrollIntoView({behavior:'smooth'});
+}
+function openTopic(topic,subject){
+  const box=document.querySelector('#lesson');
+  const m=getMastery(topic);
+  const related=content.practice.filter(q=>q.topic===topic||q.subject===subject);
+  box.innerHTML=`<button class="secondary" id="backTopics">← Back to topics</button>
+    <span class="tag">${esc(subject)}</span><h2>${esc(topic)}</h2>
+    <div class="item"><h3>Your progress</h3><p>Level: ${LEVELS[m.level]}</p>
+    <p>Questions attempted: ${m.attempts} · Accuracy: ${m.attempts?Math.round(m.correct/m.attempts*100)+'%':'Not tested'}</p></div>
+    ${related.length?'<p>Related practice questions are available in Practice.</p>':'<p class="muted">A detailed lesson for this topic will appear when its verified lesson pack is imported or downloaded. No placeholder explanation is presented as a real lesson.</p>'}`;
+  box.scrollIntoView({behavior:'smooth'});
+  document.querySelector('#backTopics').onclick=()=>openSubject(content.subjects.find(s=>s.name===subject)?.id);
+}
+function questionHTML(q){
+  return `<div class="item" data-qid="${esc(q.id)}">
+    <span class="tag">${esc(q.subject||'Practice')} · ${esc(q.level||'Beginner')}</span>
+    <div class="question">${esc(q.question)}</div>
+    ${(q.options||[]).map((o,i)=>`<button class="option" data-answer="${i}">${String.fromCharCode(65+i)}. ${esc(o)}</button>`).join('')}
+    <div class="feedback hidden"></div></div>`;
+}
+function renderDaily(){
+  const lesson=getTodayLesson(),area=document.querySelector('#dailyQuestions');
+  if(!lesson){
+    area.innerHTML=`<div class="panel"><h3>Day ${dayNumber()} content not downloaded</h3>
+    <p>Your existing lessons and practice remain available. Connect to the internet to download the next offline pack.</p>
+    <button class="secondary" id="refreshDaily">Check for content</button></div>`;
+    return;
+  }
+  const questions=lesson.questions?.length?lesson.questions:[lesson];
+  area.innerHTML=`<div class="panel"><span class="tag">DAY ${dayNumber()} · ${esc(lesson.level||'Beginner')}</span>
+    <h2>${esc(lesson.title)}</h2><p>${esc(lesson.lesson||'')}</p>
+    ${(lesson.examples||[]).map(x=>`<div class="item"><b>Example</b><p>${esc(x)}</p></div>`).join('')}
+    ${(lesson.vocabulary||[]).length?`<h3>Today's vocabulary</h3>${lesson.vocabulary.map(v=>`<div class="item"><b>${esc(v.word)}</b><p>${esc(v.meaning)}</p><p>${esc(v.example||'')}</p></div>`).join('')}`:''}
+    ${lesson.source?`<p class="muted">Source: ${esc(lesson.source)} · ${esc(lesson.sourceDate||'')}</p>`:''}
+    </div>${questions.map(q=>questionHTML(q)).join('')}`;
+}
+function renderPyq(){
+  document.querySelector('#pyqList').innerHTML=content.pyq.length?
+    content.pyq.map(q=>`<div class="item"><span class="tag">${esc(q.exam||'VERIFIED PYQ')} · ${esc(q.year||'')}</span><h3>${esc(q.subject)}</h3><p>${esc(q.question)}</p></div>`).join(''):
+    '<p class="muted">No verified PYQs have been imported yet. Practice questions are not labelled as official PYQs.</p>';
+}
+function startPractice(){
+  const sub=document.querySelector('#practiceSubject').value;
+  const level=document.querySelector('#practiceLevel').value;
+  let qs=content.practice.filter(q=>(sub==='All'||q.subject===sub)&&q.level===level);
+  if(!qs.length){toast('No questions at this level in the downloaded pack.');return}
+  currentQuestions=qs.slice().sort(()=>Math.random()-.5).slice(0,10);
+  currentIndex=0;score=0;showPracticeQuestion();
+}
+function showPracticeQuestion(){
+  const q=currentQuestions[currentIndex],area=document.querySelector('#practiceArea');
+  if(!q){
+    area.innerHTML=`<div class="panel"><h2>Practice complete</h2><h3>Score: ${score}/${currentQuestions.length}</h3>
+    <p>Your results have been saved. Review weak topics and practise again.</p><button class="primary" id="again">Try again</button></div>`;
+    render();return;
+  }
+  answered=false;
+  area.innerHTML=`<div class="panel"><div class="panel-head"><span>QUESTION ${currentIndex+1}/${currentQuestions.length}</span><span>SCORE ${score}</span></div>
+  <div class="progress"><span style="width:${currentIndex/currentQuestions.length*100}%"></span></div>
+  ${questionHTML(q)}<button id="nextQuestion" class="primary hidden">Next question</button></div>`;
+}
+function answerQuestion(btn){
+  if(answered)return;
+  answered=true;
+  const item=btn.closest('[data-qid]');
+  const q=[...content.daily.flatMap(x=>x.questions?.length?x.questions:[x]),...content.practice].find(x=>x.id===item.dataset.qid);
+  if(!q)return;
+  const correct=Number(btn.dataset.answer)===q.answer;
+  if(correct&&document.querySelector('#practiceArea [data-qid]'))score++;
+  item.querySelectorAll('.option').forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add('selected')});
+  const f=item.querySelector('.feedback');f.classList.remove('hidden');f.classList.toggle('wrong',!correct);
+  f.textContent=(correct?'Correct! ':'Not quite. ')+(q.explanation||'Review the correct answer.');
+  recordAnswer(q,correct);
+  if(item.closest('#dailyQuestions')){
+    if(!document.querySelector('#dailyQuestions .option:not(:disabled)')){
+      if(!state.completed.includes(localDate()))state.completed.push(localDate());
+      saveState();document.querySelector('#dailyStatus').textContent='COMPLETED';
+    }
+  }else document.querySelector('#nextQuestion').classList.remove('hidden');
+}
+function nextQuestion(){currentIndex++;showPracticeQuestion()}
+async function refreshContent(){
+  if(!navigator.onLine){toast('Offline. Saved content is available.');return}
+  if(!FEED_URL){toast('Online feed will be connected when the content repository is published.');return}
+  try{
+    const r=await fetch(FEED_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error('Network response');
+    const fresh=await r.json();
+    if(fresh.schemaVersion!==1)throw Error('Unsupported content version');
+    content=mergeContent(content,fresh);state.content=content;
+    state.lastUpdate=new Date().toISOString();saveState();render();
+    toast('New content saved for offline study.');
+  }catch(e){toast('Update failed. Your saved content is safe.')}
+}
+async function exportBackup(){
+  const data={app:'BANKING STUDY OS',schemaVersion:1,exportedAt:new Date().toISOString(),progress:state,content};
+  const json=JSON.stringify(data,null,2),filename=`banking-study-os-backup-${localDate()}.json`;
+  try{
+    if(window.Capacitor?.isNativePlatform()){
+      const f=await Filesystem.writeFile({path:filename,data:json,directory:Directory.Cache,encoding:Encoding.UTF8});
+      await Share.share({title:'BANKING STUDY OS Backup',text:'Study data backup',url:f.uri,dialogTitle:'Save backup'});
+    }else{
+      const a=document.createElement('a'),url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+      a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+    }
+    toast('Backup export started.');
+  }catch(e){toast('Export failed: '+e.message)}
+}
+async function importBackup(){
+  const file=document.querySelector('#importFile').files[0];
+  if(!file){toast('Choose a JSON file first.');return}
+  try{
+    const data=JSON.parse(await file.text());
+    if(data.schemaVersion!==1)throw Error('Unsupported JSON version');
+    if(data.app==='BANKING STUDY OS'&&data.progress){
+      if(!confirm('Restore this backup? Current progress will be replaced.'))return;
+      state=data.progress;
+      if(data.content)content=mergeContent(content,data.content);
+      state.content=content;saveState();render();toast('Backup restored.');
+    }else if(data.type==='contentPack'||Array.isArray(data.daily)||Array.isArray(data.practice)){
+      const pack=data.content||data;
+      if(!confirm('Import this content pack and keep your progress?'))return;
+      content=mergeContent(content,pack);state.content=content;saveState();render();
+      toast('Content pack imported and saved offline.');
+    }else throw Error('This is not a compatible backup or content pack.');
+  }catch(e){toast('Import failed: '+e.message)}
+}
+document.addEventListener('click',e=>{
+  const page=e.target.closest('[data-page]');if(page){showPage(page.dataset.page);return}
+  const go=e.target.closest('[data-go]');if(go){showPage(go.dataset.go);return}
+  const sub=e.target.closest('[data-subject]');if(sub){showPage('study');openSubject(sub.dataset.subject);return}
+  const topic=e.target.closest('[data-topic]');if(topic){openTopic(topic.dataset.topic,topic.dataset.subjectName);return}
+  const ans=e.target.closest('[data-answer]');if(ans){answerQuestion(ans);return}
+  if(e.target.id==='startDaily')showPage('daily');
+  if(e.target.id==='startPractice')startPractice();
+  if(e.target.id==='nextQuestion')nextQuestion();
+  if(e.target.id==='again')startPractice();
+  if(e.target.id==='refresh'||e.target.id==='refreshDaily')refreshContent();
+  if(e.target.id==='export')exportBackup();
+  if(e.target.id==='import')importBackup();
+});
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
+  window.scrollTo(0,0);
+}
+init();
