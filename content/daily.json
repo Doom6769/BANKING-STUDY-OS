@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "contentVersion": "2026.12.24.2",
-  "publishedAt": "2026-12-24",
+  "contentVersion": "2026.12.25.1",
+  "publishedAt": "2026-12-25",
   "daily": [
     {
       "id": "d1",
@@ -485,6 +485,489 @@
       ],
       "answer": 2,
       "explanation": "1/4 × 100 = 25%."
+    },
+    {
+      "id": "day-008",
+      "day": 8,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Understanding ratios",
+      "lesson": "A ratio compares two quantities using division. In 2:3, the total number of parts is 2+3=5. If the total is 50, one part is 50÷5=10.",
+      "question": "The ratio of boys to girls is 2:3. If there are 20 boys, how many girls are there?",
+      "options": [
+        "10",
+        "20",
+        "30",
+        "40"
+      ],
+      "answer": 2,
+      "explanation": "Two parts represent 20, so one part is 10. Three parts = 3×10 = 30.",
+      "vocabulary": [
+        {
+          "word": "Allocate",
+          "meaning": "To distribute for a purpose",
+          "example": "The bank will allocate funds."
+        },
+        {
+          "word": "Assess",
+          "meaning": "To evaluate",
+          "example": "Assess the application carefully."
+        },
+        {
+          "word": "Asset",
+          "meaning": "Something valuable owned",
+          "example": "A house is an asset."
+        },
+        {
+          "word": "Balance",
+          "meaning": "Amount remaining in an account",
+          "example": "Check your account balance."
+        },
+        {
+          "word": "Borrow",
+          "meaning": "To take and return later",
+          "example": "Customers borrow money from banks."
+        },
+        {
+          "word": "Calculate",
+          "meaning": "To work out an amount",
+          "example": "Calculate the interest."
+        },
+        {
+          "word": "Capital",
+          "meaning": "Money used for business",
+          "example": "The company needs capital."
+        },
+        {
+          "word": "Credit",
+          "meaning": "Money added or a borrowing facility",
+          "example": "The amount was credited."
+        },
+        {
+          "word": "Currency",
+          "meaning": "System of money",
+          "example": "The rupee is India's currency."
+        },
+        {
+          "word": "Customer",
+          "meaning": "A person using a service",
+          "example": "The customer opened an account."
+        }
+      ]
+    },
+    {
+      "id": "day-009",
+      "day": 9,
+      "subject": "Reasoning",
+      "level": "Beginner",
+      "title": "Alphabet series",
+      "lesson": "Letters have positions: A=1, B=2, C=3 and so on. Find the pattern in the positions, such as +2 or +3.",
+      "question": "Find the next letter: A, C, E, G, ?",
+      "options": [
+        "H",
+        "I",
+        "J",
+        "K"
+      ],
+      "answer": 1,
+      "explanation": "The positions increase by 2: 1, 3, 5, 7, so the next is 9 = I.",
+      "vocabulary": [
+        {
+          "word": "Decrease",
+          "meaning": "To become smaller",
+          "example": "Expenses may decrease."
+        },
+        {
+          "word": "Demand",
+          "meaning": "A need or request",
+          "example": "Demand for loans increased."
+        },
+        {
+          "word": "Distribute",
+          "meaning": "To give out among people",
+          "example": "The bank distributes statements."
+        },
+        {
+          "word": "Economy",
+          "meaning": "System of production and money",
+          "example": "The economy is growing."
+        },
+        {
+          "word": "Effective",
+          "meaning": "Producing the desired result",
+          "example": "Effective planning saves time."
+        },
+        {
+          "word": "Efficient",
+          "meaning": "Working without waste",
+          "example": "An efficient process saves effort."
+        },
+        {
+          "word": "Estimate",
+          "meaning": "An approximate calculation",
+          "example": "Estimate the total first."
+        },
+        {
+          "word": "Expenditure",
+          "meaning": "Money spent",
+          "example": "Record monthly expenditure."
+        },
+        {
+          "word": "Finance",
+          "meaning": "Management of money",
+          "example": "Study personal finance."
+        },
+        {
+          "word": "Fund",
+          "meaning": "Money kept for a purpose",
+          "example": "The fund supports education."
+        }
+      ]
+    },
+    {
+      "id": "day-010",
+      "day": 10,
+      "subject": "English",
+      "level": "Beginner",
+      "title": "Articles: a, an and the",
+      "lesson": "Use 'a' before a consonant sound, 'an' before a vowel sound, and 'the' for a particular person or thing.",
+      "question": "Choose the correct sentence.",
+      "options": [
+        "He is an honest man.",
+        "He is a honest man.",
+        "He is the honest man always.",
+        "He is honest a man."
+      ],
+      "answer": 0,
+      "explanation": "'Honest' begins with a vowel sound because h is silent, so 'an' is correct.",
+      "vocabulary": [
+        {
+          "word": "Guarantee",
+          "meaning": "A promise of assurance",
+          "example": "Read the guarantee terms."
+        },
+        {
+          "word": "Identify",
+          "meaning": "To recognise",
+          "example": "Identify the correct option."
+        },
+        {
+          "word": "Impose",
+          "meaning": "To officially apply",
+          "example": "The bank may impose a fee."
+        },
+        {
+          "word": "Incentive",
+          "meaning": "A reward encouraging action",
+          "example": "The scheme offers an incentive."
+        },
+        {
+          "word": "Increase",
+          "meaning": "To become greater",
+          "example": "Savings can increase over time."
+        },
+        {
+          "word": "Inflation",
+          "meaning": "Rise in general prices",
+          "example": "Inflation affects purchasing power."
+        },
+        {
+          "word": "Initial",
+          "meaning": "At the beginning",
+          "example": "Pay the initial amount."
+        },
+        {
+          "word": "Invest",
+          "meaning": "To put money into an asset",
+          "example": "People invest for future goals."
+        },
+        {
+          "word": "Issue",
+          "meaning": "To officially provide",
+          "example": "The bank will issue a receipt."
+        },
+        {
+          "word": "Liability",
+          "meaning": "A financial obligation",
+          "example": "A loan is a liability."
+        }
+      ]
+    },
+    {
+      "id": "day-011",
+      "day": 11,
+      "subject": "Fractions",
+      "level": "Beginner",
+      "title": "Equivalent fractions",
+      "lesson": "Equivalent fractions have the same value. Multiply or divide the numerator and denominator by the same non-zero number.",
+      "question": "Which fraction is equivalent to 1/2?",
+      "options": [
+        "2/3",
+        "2/4",
+        "3/5",
+        "4/6"
+      ],
+      "answer": 1,
+      "explanation": "Multiply numerator and denominator of 1/2 by 2: 2/4.",
+      "vocabulary": [
+        {
+          "word": "Maximum",
+          "meaning": "The greatest amount",
+          "example": "Check the maximum limit."
+        },
+        {
+          "word": "Minimum",
+          "meaning": "The smallest amount",
+          "example": "A minimum balance may apply."
+        },
+        {
+          "word": "Negotiate",
+          "meaning": "To discuss terms",
+          "example": "They negotiate the loan terms."
+        },
+        {
+          "word": "Notify",
+          "meaning": "To formally inform",
+          "example": "Notify the bank of changes."
+        },
+        {
+          "word": "Obligation",
+          "meaning": "A duty or responsibility",
+          "example": "Repayment is an obligation."
+        },
+        {
+          "word": "Option",
+          "meaning": "A choice",
+          "example": "Choose the correct option."
+        },
+        {
+          "word": "Outstanding",
+          "meaning": "Not yet paid or completed",
+          "example": "The outstanding amount is due."
+        },
+        {
+          "word": "Overdraft",
+          "meaning": "A facility to withdraw beyond balance",
+          "example": "An overdraft is subject to conditions."
+        },
+        {
+          "word": "Payment",
+          "meaning": "Money given for something",
+          "example": "The payment was recorded."
+        },
+        {
+          "word": "Principal",
+          "meaning": "Original amount of a loan",
+          "example": "Interest is calculated on principal."
+        }
+      ]
+    },
+    {
+      "id": "day-012",
+      "day": 12,
+      "subject": "Mental Maths",
+      "level": "Beginner",
+      "title": "Multiplication by 5",
+      "lesson": "To multiply a whole number by 5, multiply it by 10 and divide by 2. Example: 24×5 = 240÷2 = 120.",
+      "question": "Calculate 36 × 5.",
+      "options": [
+        "150",
+        "160",
+        "180",
+        "200"
+      ],
+      "answer": 2,
+      "explanation": "36×10 = 360; 360÷2 = 180.",
+      "vocabulary": [
+        {
+          "word": "Quarterly",
+          "meaning": "Every three months",
+          "example": "The bank publishes quarterly results."
+        },
+        {
+          "word": "Rate",
+          "meaning": "A measured amount or percentage",
+          "example": "Compare the interest rate."
+        },
+        {
+          "word": "Receipt",
+          "meaning": "Proof of payment",
+          "example": "Keep the receipt safely."
+        },
+        {
+          "word": "Recover",
+          "meaning": "To get back",
+          "example": "The bank tried to recover dues."
+        },
+        {
+          "word": "Reduce",
+          "meaning": "To make smaller",
+          "example": "Reduce unnecessary expenses."
+        },
+        {
+          "word": "Refund",
+          "meaning": "Money returned",
+          "example": "The customer received a refund."
+        },
+        {
+          "word": "Register",
+          "meaning": "An official record",
+          "example": "Enter details in the register."
+        },
+        {
+          "word": "Regulate",
+          "meaning": "To control through rules",
+          "example": "RBI regulates banks."
+        },
+        {
+          "word": "Reliable",
+          "meaning": "Dependable and trustworthy",
+          "example": "Use reliable information."
+        },
+        {
+          "word": "Remit",
+          "meaning": "To send money",
+          "example": "Remit the amount online."
+        }
+      ]
+    },
+    {
+      "id": "day-013",
+      "day": 13,
+      "subject": "Banking Awareness & GA",
+      "level": "Beginner",
+      "title": "Types of bank accounts",
+      "lesson": "Savings accounts help people save money and may earn interest. Current accounts are commonly used for frequent business transactions. Terms vary by bank.",
+      "question": "Which account is commonly used by businesses for frequent transactions?",
+      "options": [
+        "Savings account",
+        "Current account",
+        "Fixed deposit",
+        "Recurring deposit"
+      ],
+      "answer": 1,
+      "explanation": "Current accounts are designed for frequent transactions, often by businesses.",
+      "vocabulary": [
+        {
+          "word": "Savings",
+          "meaning": "Money kept for future use",
+          "example": "Savings support future needs."
+        },
+        {
+          "word": "Secure",
+          "meaning": "Safe from danger",
+          "example": "Use secure banking practices."
+        },
+        {
+          "word": "Service",
+          "meaning": "Work provided to customers",
+          "example": "The bank offers digital services."
+        },
+        {
+          "word": "Statement",
+          "meaning": "A record of transactions",
+          "example": "Download your account statement."
+        },
+        {
+          "word": "Submit",
+          "meaning": "To present officially",
+          "example": "Submit the completed form."
+        },
+        {
+          "word": "Transaction",
+          "meaning": "An exchange or movement of money",
+          "example": "Check every transaction."
+        },
+        {
+          "word": "Transfer",
+          "meaning": "To move money",
+          "example": "Transfer funds carefully."
+        },
+        {
+          "word": "Valid",
+          "meaning": "Acceptable under rules",
+          "example": "Provide valid identity proof."
+        },
+        {
+          "word": "Verify",
+          "meaning": "To check accuracy",
+          "example": "Verify the account details."
+        },
+        {
+          "word": "Withdraw",
+          "meaning": "To take money out",
+          "example": "Withdraw cash when needed."
+        }
+      ]
+    },
+    {
+      "id": "day-014",
+      "day": 14,
+      "subject": "Quantitative Aptitude",
+      "level": "Beginner",
+      "title": "Average basics",
+      "lesson": "Average = Sum of observations ÷ Number of observations. If 10, 20 and 30 are given, average = 60÷3 = 20.",
+      "question": "Find the average of 12, 18 and 24.",
+      "options": [
+        "16",
+        "18",
+        "20",
+        "22"
+      ],
+      "answer": 1,
+      "explanation": "Sum = 12+18+24 = 54. Divide by 3: average = 18.",
+      "vocabulary": [
+        {
+          "word": "Accumulate",
+          "meaning": "To collect gradually",
+          "example": "Small savings accumulate over time."
+        },
+        {
+          "word": "Amend",
+          "meaning": "To make a change",
+          "example": "Amend incorrect details."
+        },
+        {
+          "word": "Application",
+          "meaning": "A formal request",
+          "example": "Complete the application."
+        },
+        {
+          "word": "Authenticate",
+          "meaning": "To prove identity",
+          "example": "Authenticate before accessing the account."
+        },
+        {
+          "word": "Beneficiary",
+          "meaning": "Person receiving money",
+          "example": "Add the correct beneficiary."
+        },
+        {
+          "word": "Compliance",
+          "meaning": "Following rules",
+          "example": "Compliance is important in banking."
+        },
+        {
+          "word": "Convey",
+          "meaning": "To communicate",
+          "example": "Convey the information clearly."
+        },
+        {
+          "word": "Disbursement",
+          "meaning": "Payment or distribution of funds",
+          "example": "Loan disbursement follows approval."
+        },
+        {
+          "word": "Facilitate",
+          "meaning": "To make easier",
+          "example": "Digital services facilitate payments."
+        },
+        {
+          "word": "Remuneration",
+          "meaning": "Payment for work",
+          "example": "Salary is a form of remuneration."
+        }
+      ]
     }
   ],
   "subjects": [
