@@ -1507,8 +1507,53 @@
     ${lesson.source ? `<p class="muted">Source: ${esc(lesson.source)} \xB7 ${esc(lesson.sourceDate || "")}</p>` : ""}
     </div>${questions.map((q) => questionHTML(q)).join("")}`;
       }
+      var pyqPage = 0;
+      var pyqAnswered = /* @__PURE__ */ new Set();
+      function getFilteredPyq() {
+        const search = (document.querySelector("#pyqSearch")?.value || "").trim().toLowerCase();
+        const exam = document.querySelector("#pyqExam")?.value || "All";
+        const subject = document.querySelector("#pyqSubject")?.value || "All";
+        const year = document.querySelector("#pyqYear")?.value || "All";
+        return (content.pyq || []).filter(
+          (q) => (exam === "All" || q.exam === exam) && (subject === "All" || q.subject === subject) && (year === "All" || String(q.year) === year) && (!search || String(q.question || "").toLowerCase().includes(search) || (q.options || []).some((o) => String(o).toLowerCase().includes(search)))
+        );
+      }
       function renderPyq() {
-        document.querySelector("#pyqList").innerHTML = content.pyq.length ? content.pyq.map((q) => `<div class="item"><span class="tag">${esc(q.exam || "VERIFIED PYQ")} \xB7 ${esc(q.year || "")}</span><h3>${esc(q.subject)}</h3><p>${esc(q.question)}</p></div>`).join("") : '<p class="muted">No verified PYQs have been imported yet. Practice questions are not labelled as official PYQs.</p>';
+        const list = document.querySelector("#pyqList");
+        if (!list) return;
+        const items = content.pyq || [];
+        const fill = (id, values, label) => {
+          const el = document.querySelector("#" + id);
+          if (!el) return;
+          const previous = el.value || "All";
+          el.innerHTML = `<option value="All">All ${label}</option>` + values.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+          el.value = values.includes(previous) ? previous : "All";
+        };
+        fill("pyqExam", [...new Set(items.map((q) => q.exam).filter(Boolean))].sort(), "exams");
+        fill("pyqSubject", [...new Set(items.map((q) => q.subject).filter(Boolean))].sort(), "subjects");
+        fill("pyqYear", [...new Set(items.map((q) => String(q.year)).filter(Boolean))].sort().reverse(), "years");
+        const filtered = getFilteredPyq();
+        const pageSize = 10;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        pyqPage = Math.min(pyqPage, totalPages - 1);
+        const shown = filtered.slice(pyqPage * pageSize, (pyqPage + 1) * pageSize);
+        const info = document.querySelector("#pyqInfo");
+        if (info) info.textContent = `${filtered.length} questions found \xB7 ${items.length} total memory-based PYQs`;
+        list.innerHTML = shown.length ? shown.map((q) => {
+          const done = pyqAnswered.has(String(q.id));
+          return `<div class="item pyq-item" data-pyq-id="${esc(q.id)}">
+      <span class="tag">${esc(q.exam || "Exam")} \xB7 ${esc(q.year || "")} \xB7 ${esc(q.type || "Memory-based")}</span>
+      <h3>${esc(q.subject || "General")}</h3>
+      <div class="question">${esc(q.question)}</div>
+      ${(q.options || []).map((o, i) => `<button class="option ${done && i === Number(q.answer) ? "selected" : ""}" data-pyq-answer="${i}" ${done ? "disabled" : ""}>${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}
+      <div class="feedback ${done ? "" : "hidden"}">${done ? "Answer: " + String.fromCharCode(65 + Number(q.answer)) + " \xB7 " + esc(q.explanation || "Review the correct answer.") : ""}</div>
+    </div>`;
+        }).join("") : '<p class="muted">No questions match these filters. Try changing your search or filters.</p>';
+        const pageInfo = document.querySelector("#pyqPageInfo");
+        if (pageInfo) pageInfo.textContent = `Page ${pyqPage + 1} of ${totalPages}`;
+        const prev = document.querySelector("#pyqPrev"), next = document.querySelector("#pyqNext");
+        if (prev) prev.disabled = pyqPage === 0;
+        if (next) next.disabled = pyqPage >= totalPages - 1;
       }
       var currentAffairsFilter = "All";
       function renderCurrentAffairs() {
@@ -1686,10 +1731,21 @@
         }
       }
       document.addEventListener("change", (e) => {
+        if (["pyqExam", "pyqSubject", "pyqYear"].includes(e.target.id)) {
+          pyqPage = 0;
+          renderPyq();
+          return;
+        }
         if (e.target.id === "dayPicker") {
           selectedDailyDay = Number(e.target.value);
           answered = false;
           renderDaily();
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "pyqSearch") {
+          pyqPage = 0;
+          renderPyq();
         }
       });
       document.addEventListener("click", (e) => {
@@ -1728,6 +1784,35 @@
           const correct = Number(caAnswer.dataset.caAnswer) === Number(item.answer);
           if (feedback) feedback.textContent = (correct ? "Correct! " : "Not quite. Correct answer: " + (item.options || [])[Number(item.answer)] + ". ") + (item.explanation || "");
           caAnswer.parentElement.querySelectorAll("[data-ca-answer]").forEach((b) => b.disabled = true);
+          return;
+        }
+        const pyqAns = e.target.closest("[data-pyq-answer]");
+        if (pyqAns) {
+          const item = pyqAns.closest("[data-pyq-id]");
+          const q = (content.pyq || []).find((x) => String(x.id) === String(item?.dataset.pyqId));
+          if (!q || pyqAnswered.has(String(q.id))) return;
+          pyqAnswered.add(String(q.id));
+          const correct = Number(pyqAns.dataset.pyqAnswer) === Number(q.answer);
+          item.querySelectorAll("[data-pyq-answer]").forEach((b, i) => {
+            b.disabled = true;
+            if (i === Number(q.answer)) b.classList.add("selected");
+          });
+          const feedback = item.querySelector(".feedback");
+          if (feedback) {
+            feedback.classList.remove("hidden");
+            feedback.classList.toggle("wrong", !correct);
+            feedback.textContent = (correct ? "Correct! " : "Not quite. Correct answer: ") + String.fromCharCode(65 + Number(q.answer)) + ". " + (q.options || [])[Number(q.answer)] + ". " + (q.explanation || "Review the correct answer.");
+          }
+          return;
+        }
+        if (e.target.id === "pyqPrev") {
+          pyqPage = Math.max(0, pyqPage - 1);
+          renderPyq();
+          return;
+        }
+        if (e.target.id === "pyqNext") {
+          pyqPage++;
+          renderPyq();
           return;
         }
         const ans = e.target.closest("[data-answer]");
