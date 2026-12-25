@@ -1261,6 +1261,7 @@
       var currentIndex = 0;
       var score = 0;
       var answered = false;
+      var selectedDailyDay = null;
       function loadState() {
         try {
           return JSON.parse(localStorage.getItem(KEY)) || {
@@ -1320,6 +1321,14 @@
       function getTodayLesson() {
         const day = dayNumber();
         return content.daily.find((x) => Number(x.day) === day) || null;
+      }
+      function getSelectedDailyLesson() {
+        const days = content.daily.map((x) => Number(x.day)).filter(Number.isFinite).sort((a, b) => a - b);
+        if (!days.length) return null;
+        if (!days.includes(Number(selectedDailyDay))) {
+          selectedDailyDay = days.includes(dayNumber()) ? dayNumber() : days[0];
+        }
+        return content.daily.find((x) => Number(x.day) === Number(selectedDailyDay)) || null;
       }
       function masteryKey(q) {
         return q.topic || q.subject || "General";
@@ -1403,6 +1412,7 @@
         renderStudy();
         renderDaily();
         renderPyq();
+        renderCurrentAffairs();
         const lesson = getTodayLesson();
         document.querySelector("#dailyTitle").textContent = lesson?.title || "Offline content pack needed";
         document.querySelector("#dailyText").textContent = lesson?.lesson || `Day ${dayNumber()} is not downloaded yet. Connect to the internet and check for a new content pack.`;
@@ -1474,25 +1484,59 @@
     <div class="feedback hidden"></div></div>`;
       }
       function renderDaily() {
-        const lesson = getTodayLesson(), area = document.querySelector("#dailyQuestions");
+        const lesson = getSelectedDailyLesson(), area = document.querySelector("#dailyQuestions");
+        const picker = document.querySelector("#dayPicker");
+        const days = content.daily.map((x) => Number(x.day)).filter(Number.isFinite).sort((a, b) => a - b);
+        if (picker) {
+          picker.innerHTML = days.map((d) => `<option value="${d}">Day ${d}${d === dayNumber() ? " \xB7 Today" : ""}</option>`).join("");
+          if (selectedDailyDay !== null) picker.value = String(selectedDailyDay);
+        }
         if (!lesson) {
-          area.innerHTML = `<div class="panel"><h3>Day ${dayNumber()} content not downloaded</h3>
-    <p>Your existing lessons and practice remain available. Connect to the internet to download the next offline pack.</p>
+          area.innerHTML = `<div class="panel"><h3>No daily content downloaded</h3>
+    <p>Your existing lessons and practice remain available. Connect to the internet to download content.</p>
     <button class="secondary" id="refreshDaily">Check for content</button></div>`;
           return;
         }
-        const questions = lesson.questions?.length ? lesson.questions : [lesson];
-        area.innerHTML = `<div class="panel"><span class="tag">DAY ${dayNumber()} \xB7 ${esc(lesson.level || "Beginner")}</span>
+        const day = Number(lesson.day), questions = lesson.questions?.length ? lesson.questions : [lesson];
+        area.innerHTML = `<div class="panel"><span class="tag">DAY ${day}${day === dayNumber() ? " \xB7 TODAY" : " \xB7 SELECTED"} \xB7 ${esc(lesson.level || "Beginner")}</span>
     <h2>${esc(lesson.title)}</h2><p>${esc(lesson.lesson || "")}</p>
     ${(lesson.examples || []).map((x) => `<div class="item"><b>Example</b><p>${esc(x)}</p></div>`).join("")}
     ${(lesson.formulas || []).length ? `<div class="item"><h3>Formulas</h3>${lesson.formulas.map((x) => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
     ${(lesson.keyPoints || []).length ? `<div class="item"><h3>Remember</h3>${lesson.keyPoints.map((x) => `<p>\u2022 ${esc(x)}</p>`).join("")}</div>` : ""}
-    ${(lesson.vocabulary || []).length ? `<h3>Today's vocabulary</h3>${lesson.vocabulary.map((v) => `<div class="item"><b>${esc(v.word)}</b><p>${esc(v.meaning)}</p><p>${esc(v.example || "")}</p></div>`).join("")}` : ""}
+    ${(lesson.vocabulary || []).length ? `<h3>Vocabulary</h3>${lesson.vocabulary.map((v) => `<div class="item"><b>${esc(v.word)}</b><p>${esc(v.meaning)}</p><p>${esc(v.example || "")}</p></div>`).join("")}` : ""}
     ${lesson.source ? `<p class="muted">Source: ${esc(lesson.source)} \xB7 ${esc(lesson.sourceDate || "")}</p>` : ""}
     </div>${questions.map((q) => questionHTML(q)).join("")}`;
       }
       function renderPyq() {
         document.querySelector("#pyqList").innerHTML = content.pyq.length ? content.pyq.map((q) => `<div class="item"><span class="tag">${esc(q.exam || "VERIFIED PYQ")} \xB7 ${esc(q.year || "")}</span><h3>${esc(q.subject)}</h3><p>${esc(q.question)}</p></div>`).join("") : '<p class="muted">No verified PYQs have been imported yet. Practice questions are not labelled as official PYQs.</p>';
+      }
+      var currentAffairsFilter = "All";
+      function renderCurrentAffairs() {
+        const area = document.querySelector("#currentAffairsArea");
+        if (!area) return;
+        const items = content.currentAffairs || [];
+        const categories = ["All", ...new Set(items.map((x) => x.category).filter(Boolean))];
+        const filtered = items.filter((x) => currentAffairsFilter === "All" || x.category === currentAffairsFilter);
+        area.innerHTML = `
+    <div class="panel">
+      <div class="panel-head"><strong>${items.length} SAVED UPDATES</strong><span>Offline ready</span></div>
+      <div class="filter-row">${categories.map((c) => `<button class="secondary" data-ca-filter="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+    </div>
+    ${filtered.length ? filtered.map((x) => `
+      <article class="panel ca-card">
+        <span class="tag">${esc(x.category || "General")} \xB7 ${esc(x.date || "")}</span>
+        <h2>${esc(x.title || "Current Affairs update")}</h2>
+        <p>${esc(x.summary || "")}</p>
+        ${x.examNote ? `<p><strong>Exam note:</strong> ${esc(x.examNote)}</p>` : ""}
+        ${x.sourceUrl ? `<p class="muted">Source: <a href="${esc(x.sourceUrl)}" target="_blank" rel="noopener">${esc(x.source || "Official source")}</a> \xB7 ${esc(x.sourceDate || "")}</p>` : ""}
+        ${x.quizQuestion ? `
+          <div class="item">
+            <h3>Quick MCQ</h3><p>${esc(x.quizQuestion)}</p>
+            ${(x.options || []).map((o, i) => `<button class="secondary ca-option" data-ca-answer="${i}" data-ca-id="${esc(x.id)}">${String.fromCharCode(65 + i)}. ${esc(o)}</button>`).join("")}
+            <p id="ca-feedback-${esc(x.id)}" class="muted"></p>
+          </div>` : ""}
+      </article>`).join("") : '<div class="panel"><p>No updates in this category.</p></div>'}
+  `;
       }
       function startPractice() {
         const sub = document.querySelector("#practiceSubject").value;
@@ -1549,11 +1593,15 @@
         recordAnswer(q, correct);
         if (item.closest("#dailyQuestions")) {
           if (!document.querySelector("#dailyQuestions .option:not(:disabled)")) {
-            if (!state.completed.includes(localDate())) state.completed.push(localDate());
-            saveState();
-            const status = document.querySelector("#dailyStatus");
-            if (status) status.textContent = "COMPLETED";
-            toast("Daily questions completed!");
+            if (Number(selectedDailyDay) === dayNumber()) {
+              if (!state.completed.includes(localDate())) state.completed.push(localDate());
+              saveState();
+              const status = document.querySelector("#dailyStatus");
+              if (status) status.textContent = "COMPLETED";
+              toast("Today\u2019s questions completed!");
+            } else {
+              toast("Revision completed. Today\u2019s progress is unchanged.");
+            }
           }
         } else {
           const next = document.querySelector("#nextQuestion");
@@ -1637,6 +1685,13 @@
           toast("Import failed: " + e.message);
         }
       }
+      document.addEventListener("change", (e) => {
+        if (e.target.id === "dayPicker") {
+          selectedDailyDay = Number(e.target.value);
+          answered = false;
+          renderDaily();
+        }
+      });
       document.addEventListener("click", (e) => {
         const page = e.target.closest("[data-page]");
         if (page) {
@@ -1657,6 +1712,22 @@
         const topic = e.target.closest("[data-topic]");
         if (topic) {
           openTopic(topic.dataset.topic, topic.dataset.subjectName);
+          return;
+        }
+        const caFilter = e.target.closest("[data-ca-filter]");
+        if (caFilter) {
+          currentAffairsFilter = caFilter.dataset.caFilter;
+          renderCurrentAffairs();
+          return;
+        }
+        const caAnswer = e.target.closest("[data-ca-answer]");
+        if (caAnswer) {
+          const item = (content.currentAffairs || []).find((x) => x.id === caAnswer.dataset.caId);
+          if (!item) return;
+          const feedback = document.querySelector("#ca-feedback-" + item.id);
+          const correct = Number(caAnswer.dataset.caAnswer) === Number(item.answer);
+          if (feedback) feedback.textContent = (correct ? "Correct! " : "Not quite. Correct answer: " + (item.options || [])[Number(item.answer)] + ". ") + (item.explanation || "");
+          caAnswer.parentElement.querySelectorAll("[data-ca-answer]").forEach((b) => b.disabled = true);
           return;
         }
         const ans = e.target.closest("[data-answer]");

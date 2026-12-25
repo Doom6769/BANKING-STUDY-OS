@@ -22,9 +22,10 @@
     <div class="panel"><div class="panel-head"><span>CONTENT UPDATE</span><span id="lastUpdate">SAVED LOCALLY</span></div><p id="updateMessage">Your saved lessons and questions work offline.</p><button class="secondary" id="refresh">Check for new content</button></div>
   </section>
   <section id="study" class="page"><div class="page-title"><small>LEARN AT YOUR PACE</small><h1>Study Library</h1><p>Start with the basics and progress step by step.</p></div><div id="studyList"></div><div id="lesson" class="panel hidden"></div></section>
-  <section id="daily" class="page"><div class="page-title"><small>BUILD DAILY CONSISTENCY</small><h1>Daily Questions</h1><p>A fresh practice set for each study day.</p></div><div id="dailyQuestions"></div></section>
+  <section id="daily" class="page"><div class="page-title"><small>BUILD DAILY CONSISTENCY</small><h1>Daily Questions</h1><p>A fresh practice set for each study day.</p></div><div class="panel"><label for="dayPicker">Choose study day</label><select id="dayPicker"></select><p>Select any downloaded day to revise or study ahead.</p></div><div id="dailyQuestions"></div></section>
   <section id="practice" class="page"><div class="page-title"><small>TEST YOUR UNDERSTANDING</small><h1>Practice</h1><p>Choose a subject and difficulty. Review explanations after answering.</p></div><div class="panel"><label for="practiceSubject">Subject</label><select id="practiceSubject"></select><label for="practiceLevel">Difficulty</label><select id="practiceLevel"><option value="Beginner">Beginner</option><option value="Easy">Easy</option><option value="Moderate">Moderate</option><option value="Exam">Exam style</option></select><button id="startPractice" class="primary">Start practice</button></div><div id="practiceArea"></div></section>
   <section id="pyq" class="page"><div class="page-title"><small>PREVIOUS YEAR QUESTIONS</small><h1>PYQ Library</h1><p>Only verified exam questions will be labelled as official PYQs.</p></div><div class="panel"><p id="pyqInfo">The starter library is ready for verified PYQ collections. Practice questions are kept separate from official PYQs.</p><div id="pyqList"></div></div></section>
+  <section id="currentaffairs" class="page"><div class="page-title"><small>STAY EXAM-READY</small><h1>Current Affairs</h1><p>Banking, economy and important national updates with exam-focused MCQs.</p></div><div id="currentAffairsArea"></div></section>
   <section id="backup" class="page"><div class="page-title"><small>YOUR DATA, YOUR CONTROL</small><h1>Backup & Restore</h1><p>Export your progress or import a previous backup.</p></div><div class="panel"><h3>Export backup</h3><p>Save your progress, settings and downloaded content as a JSON file.</p><button id="export" class="primary">Export JSON backup</button></div><div class="panel"><h3>Import backup</h3><p>Restore a JSON backup from your device.</p><input type="file" id="importFile" accept=".json,application/json"><button id="import" class="secondary">Import JSON backup</button></div><div class="panel"><h3>Local data</h3><p id="storageInfo">Your data is stored on this device.</p></div></section>
 </main>
 <nav class="bottom-nav">
@@ -32,6 +33,7 @@
 <button class="nav" data-page="study"><span>▤</span>Study</button>
 <button class="nav" data-page="daily"><span>✓</span>Daily</button>
 <button class="nav" data-page="practice"><span>✎</span>Practice</button>
+<button class="nav" data-page="currentaffairs"><span>▣</span>News</button>
 <button class="nav" data-page="backup"><span>⚙</span>More</button>
 </nav>
 <div id="toast" role="status"></div>

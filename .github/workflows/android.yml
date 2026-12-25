@@ -42,8 +42,7 @@ jobs:
 
       - name: Install Android SDK packages
         run: |
-          sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
-          ln -s "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
+          sdkmanager "platforms;android-37" "build-tools;36.0.0"
 
       - name: Build Debug APK
         working-directory: android
